@@ -18,11 +18,19 @@ export default async function handler(req, res) {
     `Сторінка: ${String(page).slice(0, 200)}`,
   ].join('\n')
 
-  const tg = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
-  })
-  if (!tg.ok) return res.status(502).json({ error: 'Telegram error' })
+  try {
+    const tg = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
+    })
+    if (!tg.ok) {
+      console.error('Telegram error', tg.status, await tg.text())
+      return res.status(502).json({ error: 'Telegram error' })
+    }
+  } catch (err) {
+    console.error('Telegram request failed', err)
+    return res.status(502).json({ error: 'Telegram unreachable' })
+  }
   return res.status(200).json({ ok: true })
 }

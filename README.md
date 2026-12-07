@@ -63,3 +63,14 @@ npm run deploy
 
 Збирає `dist/` і пушить його в гілку `gh-pages`. Сайт: https://anvvy12.github.io/CleanThreds/
 На GitHub Pages немає серверних функцій, тому `/api/lead` там не працює: для заявок задайте `VITE_LEAD_ENDPOINT` перед збіркою або розгорніть сайт на Vercel.
+
+## Публікація на Vercel (з заявками в Telegram)
+
+1. **Бот.** У Telegram напишіть @BotFather → `/newbot` → отримайте токен.
+2. **Чат менеджера.** Напишіть боту будь-яке повідомлення (або додайте його в групу менеджерів і напишіть там), потім відкрийте
+   `https://api.telegram.org/bot<ТОКЕН>/getUpdates` і візьміть `chat.id` (для груп він від’ємний).
+3. **Vercel.** vercel.com → Add New → Project → Import `Anvvy12/CleanThreds`. Налаштування підхопляться самі (Vite, `npm run build`, `dist`).
+4. **Environment Variables:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (і за бажанням `VITE_GA_ID`) → Deploy.
+5. Кожен пуш у `main` автоматично оновлює сайт.
+
+Перевірка: залиште тестову заявку на сайті — вона має прийти в Telegram. Якщо ні — Vercel → Project → Logs (функція `/api/lead`).
