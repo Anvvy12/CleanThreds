@@ -146,7 +146,7 @@ export function Hero({ onCall }) {
         </div>
         <div className="hero__media">
           <div className="hero__photo">
-            <img src="/photos/hero.jpg" alt={h.alt} fetchPriority="high" />
+            <img src="photos/hero.jpg" alt={h.alt} fetchPriority="high" />
           </div>
           <div className="badge badge--top">
             <span className="badge__icon">
@@ -378,7 +378,7 @@ export function Chemicals() {
     <section className="band band--soft" id="chemicals">
       <div className="wrap chem">
         <div className="chem__media">
-          <img src="/photos/chemicals.jpg" alt={ch.alt} loading="lazy" />
+          <img src="photos/chemicals.jpg" alt={ch.alt} loading="lazy" />
         </div>
         <div>
           <Title text={ch.title} mark={ch.mark} />

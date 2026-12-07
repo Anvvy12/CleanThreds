@@ -54,3 +54,12 @@ npm run lint
 
 Стокові фото з Unsplash (ліцензія Unsplash, безкоштовно для комерційного використання): ID `5TXz228u4eo`, `jTEBzFO2xdo`, `CVcIMnH_7so`, `ho-p7qLBewk`.
 Блок «До / після» зараз демонстраційний (те саме фото з ефектом бруду) — замініть на реальні пари фото робіт.
+
+## Публікація на GitHub Pages
+
+```bash
+npm run deploy
+```
+
+Збирає `dist/` і пушить його в гілку `gh-pages`. Сайт: https://anvvy12.github.io/CleanThreds/
+На GitHub Pages немає серверних функцій, тому `/api/lead` там не працює: для заявок задайте `VITE_LEAD_ENDPOINT` перед збіркою або розгорніть сайт на Vercel.

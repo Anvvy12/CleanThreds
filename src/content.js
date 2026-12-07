@@ -53,21 +53,21 @@ const uk = {
       {
         id: 'carpet',
         title: 'Хімчистка ковроліну',
-        photo: '/photos/office.jpg',
+        photo: 'photos/office.jpg',
         pos: '50% 60%',
         list: ['Сухе прибирання пилососом', 'Виведення плям', 'Екстракторне прання', 'Сушіння та дезодорація'],
       },
       {
         id: 'soft',
         title: 'Мʼякі меблі',
-        photo: '/photos/sofa.jpg',
+        photo: 'photos/sofa.jpg',
         pos: '60% 50%',
         list: ['Дивани, крісла, матраци', 'Тканина, велюр, шкіра', 'Ензимне виведення плям', 'Усунення запахів'],
       },
       {
         id: 'office',
         title: 'Офісні меблі',
-        photo: '/photos/hero.jpg', // TODO: окреме фото офісного крісла
+        photo: 'photos/hero.jpg', // TODO: окреме фото офісного крісла
         pos: '30% 50%',
         list: ['Офісні крісла та стільці', 'Мʼякі зони й пуфи', 'Тканинні перегородки', 'Робота вночі та у вихідні'],
       },
@@ -99,8 +99,8 @@ const uk = {
     compare: 'Порівняти до і після',
     demo: 'Демонстрація. Тут будуть реальні фото наших робіт.',
     items: [
-      { title: 'Мʼякий диван', photo: '/photos/sofa.jpg' },
-      { title: 'Офісний ковролін', photo: '/photos/office.jpg' },
+      { title: 'Мʼякий диван', photo: 'photos/sofa.jpg' },
+      { title: 'Офісний ковролін', photo: 'photos/office.jpg' },
     ],
   },
   clients: {
@@ -190,21 +190,21 @@ const en = {
       {
         id: 'carpet',
         title: 'Carpet cleaning',
-        photo: '/photos/office.jpg',
+        photo: 'photos/office.jpg',
         pos: '50% 60%',
         list: ['Dry vacuuming', 'Stain removal', 'Hot water extraction', 'Drying and deodorising'],
       },
       {
         id: 'soft',
         title: 'Upholstery',
-        photo: '/photos/sofa.jpg',
+        photo: 'photos/sofa.jpg',
         pos: '60% 50%',
         list: ['Sofas, armchairs, mattresses', 'Fabric, velour, leather', 'Enzyme stain removal', 'Odour removal'],
       },
       {
         id: 'office',
         title: 'Office furniture',
-        photo: '/photos/hero.jpg',
+        photo: 'photos/hero.jpg',
         pos: '30% 50%',
         list: ['Office chairs', 'Lounge areas and poufs', 'Fabric partitions', 'Nights and weekends'],
       },
@@ -236,8 +236,8 @@ const en = {
     compare: 'Compare before and after',
     demo: 'Demo. Real photos of our work will go here.',
     items: [
-      { title: 'Sofa', photo: '/photos/sofa.jpg' },
-      { title: 'Office carpet', photo: '/photos/office.jpg' },
+      { title: 'Sofa', photo: 'photos/sofa.jpg' },
+      { title: 'Office carpet', photo: 'photos/office.jpg' },
     ],
   },
   clients: {

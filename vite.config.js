@@ -19,5 +19,7 @@ const devLeadMock = {
 }
 
 export default defineConfig({
+  // base './' — відносні шляхи: працює і в корені домену, і на GitHub Pages (/CleanThreds/)
+  base: './',
   plugins: [react(), devLeadMock],
 })
