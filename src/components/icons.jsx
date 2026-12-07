@@ -1,0 +1,63 @@
+export function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" />
+    </svg>
+  )
+}
+
+export function TgIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21.4 4.1 2.9 11.2c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.3l-.3 3.6-1.4-4.4 9.9-6.3-8.2 7.1Z" />
+    </svg>
+  )
+}
+
+export function ViberIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2C6.9 2 3 5.4 3 10.2c0 2.7 1.3 5 3.4 6.5V21l3.3-2.1c.7.1 1.5.2 2.3.2 5.1 0 9-3.4 9-8.2S17.1 2 12 2Zm4.6 11.3c-.2.6-1.1 1.1-1.6 1.1-.4.1-1-.1-2.9-1-2.4-1.2-3.9-3.7-4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1.9 2 1.2 2.3 1.3.3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.6-.1 1.2Z" />
+    </svg>
+  )
+}
+
+export function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
+      <path d="M5 12.5 10 17l9-10" />
+    </svg>
+  )
+}
+
+// Іконки для блоку засобів і цін (лінійні)
+const lineIcons = {
+  drop: 'M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z',
+  leaf: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14Zm0 0 8-8',
+  spot: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-3 8 2 2 4-4',
+  air: 'M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3',
+  wave: 'M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0',
+  area: 'M4 4h16v16H4zM4 9h16M9 4v16',
+}
+
+export function LineIcon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
+      <path d={lineIcons[name]} />
+    </svg>
+  )
+}
+
+export function Logo() {
+  return (
+    <a href="#top" className="logo" aria-label="Clean Threads">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3C13 12 8 18 8 25a12 12 0 0 0 24 0c0-7-5-13-12-22Z" fill="#22c483" />
+        <path d="M14 26a6 6 0 0 0 6 6" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />
+      </svg>
+      <span>
+        Clean <b>Threads</b>
+      </span>
+    </a>
+  )
+}

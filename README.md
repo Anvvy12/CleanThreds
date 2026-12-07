@@ -1,0 +1,56 @@
+# Clean Threads — лендинг хімчистки ковроліну та меблів
+
+Односторінковий сайт за Project Charter: послуги, прайс, до/після, клієнти й кейси, засоби, контакти, форма «Замовити дзвінок», мобільна версія, UA/EN.
+
+## Запуск
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # збірка в dist/
+npm run lint
+```
+
+У dev-режимі заявки не надсилаються в Telegram: `/api/lead` — заглушка, заявка друкується в консолі сервера (`[lead] {...}`).
+
+## Що редагувати
+
+| Що | Де |
+|---|---|
+| Телефон, Viber, Telegram, мінімальне замовлення | `src/content.js` → `company` |
+| Ціни (грн/м²) | `src/content.js` → `priceRows` |
+| Клієнти (логотипи) | `src/content.js` → `clients` |
+| Усі тексти UA/EN, кейси | `src/content.js` → `content.uk` / `content.en` |
+| Фото | `public/photos/` (зараз — стокові з Unsplash) |
+| Кольори, шрифти | `src/index.css` → `:root` |
+
+Значення з позначкою `TODO` — заглушки, їх треба замінити на реальні.
+
+## Заявки → менеджеру в Telegram
+
+Форма робить `POST /api/lead`. На Vercel це serverless-функція `api/lead.js`, яка пересилає заявку в Telegram.
+Змінні середовища на хостингу (не комітити!):
+
+- `TELEGRAM_BOT_TOKEN` — токен бота від @BotFather
+- `TELEGRAM_CHAT_ID` — чат/група менеджера (бот має бути доданий у чат)
+
+Інший обробник (CRM, Make, Zapier) можна задати змінною `VITE_LEAD_ENDPOINT`.
+
+## Google Analytics 4
+
+Вкажіть `VITE_GA_ID=G-XXXXXXX` у `.env` (див. `.env.example`). Події:
+
+| Подія | Коли |
+|---|---|
+| `generate_lead` | успішна відправка форми (`source` — яка кнопка) |
+| `callback_open` | відкриття модалки «Замовити дзвінок» |
+| `phone_click` | клік по номеру (`place`) |
+| `viber_click`, `telegram_click` | клік по месенджеру |
+| `section_view` | секція з’явилась на екрані |
+
+`generate_lead` варто позначити в GA4 як ключову подію (конверсію).
+
+## Фото
+
+Стокові фото з Unsplash (ліцензія Unsplash, безкоштовно для комерційного використання): ID `5TXz228u4eo`, `jTEBzFO2xdo`, `CVcIMnH_7so`, `ho-p7qLBewk`.
+Блок «До / після» зараз демонстраційний (те саме фото з ефектом бруду) — замініть на реальні пари фото робіт.
