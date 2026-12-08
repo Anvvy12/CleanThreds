@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import LeadForm from './LeadForm'
-import { useLang } from '../i18n'
+import { useLang } from '@/shared/i18n'
 
 export default function CallbackModal({ source, onClose }) {
   const { c } = useLang()

@@ -1,6 +1,6 @@
 # Чиста нитка — лендинг хімчистки ковроліну та меблів
 
-Scope, user stories і статус їх виконання — у [docs/CHARTER.md](docs/CHARTER.md).
+Scope, user stories і статус їх виконання — у [docs/CHARTER.md](docs/CHARTER.md). Структура коду — у [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Односторінковий сайт за Project Charter: послуги, прайс, до/після, клієнти й кейси, засоби, контакти, форма «Замовити дзвінок», мобільна версія, UA/EN.
 
@@ -19,12 +19,12 @@ npm run lint
 
 | Що | Де |
 |---|---|
-| Телефон, Telegram, Viber, WhatsApp, мінімальне замовлення | `src/content.js` → `company` |
-| Ціни | `src/content.js` → `prices` (числа), назви рядків — у `content.uk/en.prices` |
-| Клієнти | назви й підписи — `content.uk/en.clients.list`, логотипи — `clientLogos` + файли в `public/clients/` |
-| Усі тексти UA/EN, кейси | `src/content.js` → `content.uk` / `content.en` |
+| Телефон, Telegram, Viber, WhatsApp, мінімальне замовлення | `src/shared/config/company.js` → `company` |
+| Ціни | `src/shared/config/company.js` → `prices` (числа), назви рядків — у `locales/*.js` → `prices` |
+| Клієнти | назви й підписи — `locales/*.js` → `clients.list`, логотипи — `clientLogos` у `company.js` + файли в `public/clients/` |
+| Усі тексти UA/EN, кейси, заголовок вкладки | `src/shared/i18n/locales/uk.js` / `en.js` |
 | Фото | `public/photos/` (зараз — стокові з Unsplash) |
-| Кольори, шрифти | `src/index.css` → `:root` |
+| Кольори, шрифти | `src/styles/index.css` → `:root` |
 
 Значення з позначкою `TODO` — заглушки, їх треба замінити на реальні.
 

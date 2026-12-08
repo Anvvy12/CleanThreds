@@ -1,3 +1,4 @@
+import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -22,4 +23,6 @@ export default defineConfig({
   // base './' — відносні шляхи: працює і в корені домену, і на GitHub Pages (/CleanThreds/)
   base: './',
   plugins: [react(), devLeadMock],
+  // @/… — імпорт від src/ (замість ../../..)
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 })

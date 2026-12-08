@@ -1,8 +1,9 @@
 import { useId, useState } from 'react'
-import { normalizePhone, sendLead } from '../lib/leads'
-import { track } from '../lib/analytics'
-import { useLang } from '../i18n'
-import { CheckIcon } from './icons'
+import { sendLead } from '../api/sendLead'
+import { normalizePhone } from '../lib/phone'
+import { track } from '@/shared/analytics/analytics'
+import { useLang } from '@/shared/i18n'
+import { CheckIcon } from '@/shared/ui/icons'
 
 // Форма «Замовити дзвінок»: у блоці контактів і в модалці
 export default function LeadForm({ source, autoFocus = false, onClose }) {

@@ -1,0 +1,21 @@
+import { company } from '@/shared/config/company'
+import { useLang } from '@/shared/i18n'
+import { Logo } from '@/shared/ui/icons'
+import PhoneLink from '@/shared/ui/PhoneLink'
+
+const YEAR = new Date().getFullYear()
+
+export default function Footer() {
+  const { c } = useLang()
+  return (
+    <footer className="footer">
+      <div className="wrap footer__row">
+        <Logo />
+        <span className="footer__text">
+          © {YEAR} {company.name}. {c.footer}
+        </span>
+        <PhoneLink className="footer__phone" place="footer" />
+      </div>
+    </footer>
+  )
+}

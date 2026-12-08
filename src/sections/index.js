@@ -1,0 +1,10 @@
+// Секції лендингу в порядку на сторінці
+export { default as Header } from './Header'
+export { default as Hero } from './Hero'
+export { default as Services } from './services/Services'
+export { default as Prices } from './prices/Prices'
+export { default as Results } from './results/Results'
+export { default as Clients } from './clients/Clients'
+export { default as Chemicals } from './Chemicals'
+export { default as Contacts } from './Contacts'
+export { default as Footer } from './Footer'
