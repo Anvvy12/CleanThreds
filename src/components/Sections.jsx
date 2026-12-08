@@ -88,6 +88,9 @@ export function Header({ onCall }) {
           >
             {c.call}
           </button>
+          <div className="nav__msgs">
+            <Messengers place="menu" big />
+          </div>
         </nav>
         <div className="header__right">
           <PhoneLink className="phone-pill" place="header">

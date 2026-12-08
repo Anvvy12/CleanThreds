@@ -72,16 +72,17 @@ svg { flex: none; }
 .logo svg { width: 34px; height: 34px; }
 .logo b { color: var(--green); font-weight: 800; }
 .nav { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
-.nav a { padding: 9px 14px; border-radius: 999px; font: 600 14px/1 var(--head); text-transform: uppercase; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
-.nav a:hover { background: var(--blue); color: #fff; }
-.nav__call, .nav__lang { display: none; }
+.nav > a { padding: 9px 14px; border-radius: 999px; font: 600 14px/1 var(--head); text-transform: uppercase; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+.nav > a:hover { background: var(--blue); color: #fff; }
+.nav__call, .nav__lang, .nav__msgs { display: none; }
 .header__right { display: flex; align-items: center; gap: 10px; }
 .phone-pill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--green); color: #fff; transition: filter .2s; }
 .phone-pill:hover { filter: brightness(1.06); }
 .phone-pill svg { width: 18px; height: 18px; fill: #fff; flex: none; }
 .phone-pill__num { font: 700 15px/1 var(--head); white-space: nowrap; }
 .header__right .msgs { flex-wrap: nowrap; gap: 8px; }
-.lang { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font: 700 13px/1 var(--head); cursor: pointer; }
+.lang { height: 38px; min-width: 46px; margin-left: 8px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #d6d9e6; background: #fff; color: var(--ink); font: 700 13px/1 var(--head); letter-spacing: .04em; cursor: pointer; transition: border-color .2s, color .2s; }
+.lang:hover { border-color: var(--blue); color: var(--blue); }
 .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 11px; border: 0; background: none; cursor: pointer; }
 .burger span { height: 2px; border-radius: 2px; background: var(--ink); }
 
@@ -265,8 +266,12 @@ svg { flex: none; }
 @media (max-width: 1060px) {
   .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; background: #fff; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .15); }
   .nav.is-open { display: flex; }
-  .nav a { padding: 14px 12px; border-radius: 12px; }
+  .nav > a { padding: 14px 12px; border-radius: 12px; }
   .nav__call { display: inline-flex; margin-top: 8px; }
+  .header__right .msgs { display: none; }
+  .nav__msgs { display: block; margin-top: 12px; }
+  .nav__msgs .msg { flex: 1 1 0; height: 48px; padding: 0 10px; font-size: 14px; gap: 6px; }
+  .nav__msgs .msg svg { width: 19px; height: 19px; }
   .burger { display: flex; }
   .header__right { margin-left: auto; }
 }
@@ -287,10 +292,6 @@ svg { flex: none; }
 @media (max-width: 600px) {
   .header__row { gap: 10px; }
   .phone-pill, .lang { display: none; }
-  .header__right { gap: 8px; }
-  .header__right .msgs { gap: 6px; }
-  .header__right .msg { min-width: 36px; height: 36px; }
-  .header__right .msg svg { width: 19px; height: 19px; }
   .nav__lang { display: inline-flex; margin-top: 8px; }
   .logo { font-size: 17px; }
   .hero__sub { font-size: 16px; }
