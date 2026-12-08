@@ -74,7 +74,7 @@ svg { flex: none; }
 .nav { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
 .nav > a { padding: 9px 14px; border-radius: 999px; font: 600 14px/1 var(--head); text-transform: uppercase; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
 .nav > a:hover { background: var(--blue); color: #fff; }
-.nav__call, .nav__lang, .nav__msgs, .nav__phone { display: none; }
+.nav__call, .nav__msgs, .nav__phone { display: none; }
 .header__right { display: flex; align-items: center; gap: 10px; }
 .phone-pill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--green); color: #fff; transition: filter .2s; }
 .phone-pill:hover { filter: brightness(1.06); }
@@ -291,8 +291,8 @@ svg { flex: none; }
 /* Телефон */
 @media (max-width: 600px) {
   .header__row { gap: 10px; }
-  .phone-pill, .lang, .nav .nav__call { display: none; }
-  .nav__lang { display: inline-flex; margin-top: 8px; }
+  .phone-pill, .nav .nav__call { display: none; }
+  .lang { height: 36px; min-width: 42px; margin-left: 0; padding: 0 8px; }
   .logo { font-size: 17px; }
   .hero__sub { font-size: 16px; }
   .hero__btns .btn { width: 100%; }
@@ -308,10 +308,14 @@ svg { flex: none; }
   .ptable td { font-size: 15px; }
   .ptable__price { white-space: normal; font-size: 13px; line-height: 1.2; }
   .ptable__price b { display: block; margin-bottom: 3px; }
-  .msgs--big { gap: 8px; }
-  .msgs--big .msg { flex: 1 1 0; padding: 0 10px; font-size: 14px; gap: 6px; }
-  .msgs--big .msg svg { width: 19px; height: 19px; }
-  body { padding-bottom: 78px; }
+  .msgs--big { gap: 10px; flex-wrap: nowrap; }
+  .msgs--big .msg, .nav__msgs .msgs--big .msg { flex: 1 1 0; flex-direction: column; height: 76px; padding: 0 6px; gap: 6px; border-radius: 20px; font-size: 13px; }
+  .msgs--big .msg svg, .nav__msgs .msgs--big .msg svg { width: 28px; height: 28px; }
+  .footer { padding: 32px 0 calc(28px + 78px); }
+  .footer__row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .footer__phone { order: 1; font-size: 20px; }
+  .footer__text { order: 2; }
+
   .mobile-bar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); }
   .mobile-bar .btn { flex: 1; }
   .nav .nav__phone, .nav .nav__phone:hover { display: flex; align-items: center; justify-content: center; gap: 10px; order: -1; margin-bottom: 6px; padding: 14px 12px; border-radius: 14px; background: var(--mint-l); color: #13a06a; font: 700 18px/1 var(--head); }

@@ -76,9 +76,6 @@ export function Header({ onCall }) {
               {label}
             </a>
           ))}
-          <button className="btn btn--outline nav__lang" onClick={() => setLang(lang === 'uk' ? 'en' : 'uk')}>
-            {lang === 'uk' ? 'English' : 'Українська'}
-          </button>
           <button
             className="btn btn--blue nav__call"
             onClick={() => {
