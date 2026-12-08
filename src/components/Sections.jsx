@@ -497,9 +497,10 @@ export function Footer() {
 
 // Кнопка «Замовити дзвінок», приклеєна до низу екрана на телефоні
 export function MobileBar({ onCall }) {
+  const { c } = useLang()
   return (
-    <div className="mobile-bar">
-      <CallButton onClick={() => onCall('mobile_bar')} />
-    </div>
+    <button type="button" className="call-fab" onClick={() => onCall('call_fab')} aria-label={c.call} title={c.call}>
+      <PhoneIcon />
+    </button>
   )
 }

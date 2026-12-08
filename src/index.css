@@ -260,7 +260,11 @@ svg { flex: none; }
 .footer__text { flex: 1; }
 .footer__phone { color: #fff; font: 700 16px/1 var(--head); white-space: nowrap; }
 
-.mobile-bar { display: none; }
+.call-fab { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 64px; height: 64px; border: 0; border-radius: 50%; display: grid; place-items: center; background: #f26b6b; color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(242, 107, 107, .45); transition: transform .2s, background .2s; animation: fabPulse 2.4s infinite; }
+.call-fab:hover { background: #e85555; transform: scale(1.06); }
+.call-fab svg { width: 28px; height: 28px; fill: currentColor; }
+@keyframes fabPulse { 0% { box-shadow: 0 8px 24px rgba(242, 107, 107, .45), 0 0 0 0 rgba(242, 107, 107, .45); } 70% { box-shadow: 0 8px 24px rgba(242, 107, 107, .45), 0 0 0 16px rgba(242, 107, 107, 0); } 100% { box-shadow: 0 8px 24px rgba(242, 107, 107, .45), 0 0 0 0 rgba(242, 107, 107, 0); } }
+@media (prefers-reduced-motion: reduce) { .call-fab { animation: none; } }
 
 /* Планшет / 720px */
 @media (max-width: 1060px) {
@@ -311,13 +315,12 @@ svg { flex: none; }
   .msgs--big { gap: 10px; flex-wrap: nowrap; }
   .msgs--big .msg, .nav__msgs .msgs--big .msg { flex: 1 1 0; flex-direction: column; height: 76px; padding: 0 6px; gap: 6px; border-radius: 20px; font-size: 13px; }
   .msgs--big .msg svg, .nav__msgs .msgs--big .msg svg { width: 28px; height: 28px; }
-  .footer { padding: 32px 0 calc(28px + 78px); }
+  .footer { padding: 32px 0 28px; }
   .footer__row { flex-direction: column; align-items: flex-start; gap: 14px; }
   .footer__phone { order: 1; font-size: 20px; }
   .footer__text { order: 2; }
 
-  .mobile-bar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); }
-  .mobile-bar .btn { flex: 1; }
+  .call-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 58px; height: 58px; }
   .nav .nav__phone, .nav .nav__phone:hover { display: flex; align-items: center; justify-content: center; gap: 10px; order: -1; margin-bottom: 6px; padding: 14px 12px; border-radius: 14px; background: var(--mint-l); color: #13a06a; font: 700 18px/1 var(--head); }
   .nav .nav__phone svg { width: 20px; height: 20px; fill: currentColor; }
 }
