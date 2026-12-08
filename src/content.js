@@ -372,9 +372,19 @@ const en = {
   footer: 'Cleaning company: carpet, upholstery and leather furniture. Kyiv and region.',
 }
 
-// Логотипи клієнтів: файли кладіть у public/clients/ і вкажіть шлях (порядок — як у clients.list).
-// Поки файлу немає (null), показуємо монограму.
-// TODO: отримати від замовника логотипи та дозвіл на їх використання
-export const clientLogos = [null, null, null, null, null, null, null, null]
+// Логотипи клієнтів (порядок — як у clients.list). Файли — у public/clients/, взяті з офіційних сайтів клієнтів.
+// dark: true — білий логотип, на білій картці показуємо його темним (CSS-фільтр).
+// null — логотипа немає, показуємо монограму.
+// TODO: «Форум» (уточнити, який БЦ), «Михайлівська, 10» і «Арена Сіті» — логотипи від замовника.
+export const clientLogos = [
+  { src: 'clients/oskar.svg' }, // oskar.kyiv.ua
+  null, // БЦ «Форум»
+  { src: 'clients/kuboid.png', dark: true }, // mathmuseum.com.ua
+  { src: 'clients/podil-plaza.png' }, // podilplaza.com
+  { src: 'clients/parus.png' }, // paruskyiv.com
+  null, // Михайлівська, 10
+  { src: 'clients/astarta.png', dark: true }, // abc-kyiv.com
+  null, // Арена Сіті
+]
 
 export const content = { uk, en }
