@@ -88,6 +88,10 @@ export function Header({ onCall }) {
           >
             {c.call}
           </button>
+          <PhoneLink className="nav__phone" place="menu">
+            <PhoneIcon />
+            {company.phone}
+          </PhoneLink>
           <div className="nav__msgs">
             <Messengers place="menu" big />
           </div>
@@ -494,13 +498,10 @@ export function Footer() {
   )
 }
 
+// Кнопка «Замовити дзвінок», приклеєна до низу екрана на телефоні
 export function MobileBar({ onCall }) {
   return (
     <div className="mobile-bar">
-      <PhoneLink className="mobile-bar__phone" place="mobile_bar">
-        <PhoneIcon />
-        <span className="sr-only">{company.phone}</span>
-      </PhoneLink>
       <CallButton onClick={() => onCall('mobile_bar')} />
     </div>
   )
