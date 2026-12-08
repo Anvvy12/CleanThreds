@@ -1,4 +1,4 @@
-# Clean Threads — лендинг хімчистки ковроліну та меблів
+# Чист нитка — лендинг хімчистки ковроліну та меблів
 
 Односторінковий сайт за Project Charter: послуги, прайс, до/після, клієнти й кейси, засоби, контакти, форма «Замовити дзвінок», мобільна версія, UA/EN.
 
@@ -18,8 +18,8 @@ npm run lint
 | Що | Де |
 |---|---|
 | Телефон, Viber, Telegram, мінімальне замовлення | `src/content.js` → `company` |
-| Ціни (грн/м²) | `src/content.js` → `priceRows` |
-| Клієнти (логотипи) | `src/content.js` → `clients` |
+| Ціни | `src/content.js` → `prices` (числа), назви рядків — у `content.uk/en.prices` |
+| Клієнти | назви й підписи — `content.uk/en.clients.list`, логотипи — `clientLogos` + файли в `public/clients/` |
 | Усі тексти UA/EN, кейси | `src/content.js` → `content.uk` / `content.en` |
 | Фото | `public/photos/` (зараз — стокові з Unsplash) |
 | Кольори, шрифти | `src/index.css` → `:root` |

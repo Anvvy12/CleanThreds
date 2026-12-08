@@ -1,19 +1,19 @@
 // Усі дані та тексти сайту. Значення з TODO — приклади: замініть реальними даними замовника.
 
 export const company = {
-  name: 'Clean Threads', // TODO
+  name: 'Чист нитка',
   phone: '+380 67 000 00 00', // TODO
   phoneHref: 'tel:+380670000000', // TODO
   viber: 'viber://chat?number=%2B380670000000', // TODO
-  telegram: 'https://t.me/cleanthreads', // TODO
+  telegram: 'https://t.me/chystnytka', // TODO
   minOrder: 50,
 }
 
-// Ціни за м² (TODO: погодити з замовником). id використовується і в картках, і в прайсі.
-const priceRows = {
-  carpet: [35, 45, 40],
-  soft: [120, 110, 150],
-  office: [90, 100, 70],
+// Прайс. Ковролін — ціна за м² залежить від площі; меблі — поштучно.
+// Назви рядків — у content.uk/en.prices, тут лише числа.
+export const prices = {
+  carpet: [120, 100, 80, 50], // 50–100 м², 100–300 м², 300–1000 м², понад 1000 м²
+  furniture: [250, 400, 1000, 1000], // крісла/стільці/пуфи, диван (текстиль), крісло (шкіра), диван (шкіра)
 }
 
 const uk = {
@@ -32,8 +32,8 @@ const uk = {
     mark: 'видно одразу',
     sub: 'Приїжджаємо в офіс чи додому з професійним обладнанням і чистимо на місці. Київ та область, 24/7.',
     facts: [
-      ['від 35', 'грн/м²'],
-      ['від 50', 'м² замовлення'],
+      ['від 50', 'грн/м²'],
+      ['50 м²', 'мін. замовлення'],
       ['1 хв', 'до дзвінка'],
     ],
     prices: 'Дізнатися ціни',
@@ -45,7 +45,6 @@ const uk = {
     title: 'Що ми',
     mark: 'чистимо',
     from: 'від',
-    unit: 'грн/м²',
     included: 'Що входить',
     hide: 'Згорнути',
     calc: 'Розрахувати',
@@ -53,42 +52,74 @@ const uk = {
       {
         id: 'carpet',
         title: 'Хімчистка ковроліну',
+        note: 'Офіси, бізнес-центри, ТРЦ',
+        price: '50 грн/м²',
         photo: 'photos/office.jpg',
         pos: '50% 60%',
-        list: ['Сухе прибирання пилососом', 'Виведення плям', 'Екстракторне прання', 'Сушіння та дезодорація'],
+        list: [
+          'Сухе чищення пилососом',
+          'Аналіз і обробка плям',
+          'Роторне чищення з професійними засобами',
+          'Екстракція бруду з усієї площі',
+          'Полоскання ковроліну з повторною екстракцією',
+        ],
       },
       {
         id: 'soft',
         title: 'Мʼякі меблі',
+        note: 'Дивани, крісла, стільці, пуфи. Без матраців',
+        price: '250 грн/од.',
         photo: 'photos/sofa.jpg',
         pos: '60% 50%',
-        list: ['Дивани, крісла, матраци', 'Тканина, велюр, шкіра', 'Ензимне виведення плям', 'Усунення запахів'],
+        list: [
+          'Аналіз поверхні та підбір засобу для плям',
+          'Виведення плям',
+          'Нанесення засобу на всю поверхню',
+          'Фізична активація засобу',
+          'Полоскання меблів та екстракція бруду',
+        ],
       },
       {
-        id: 'office',
-        title: 'Офісні меблі',
-        photo: 'photos/hero.jpg', // TODO: окреме фото офісного крісла
+        id: 'leather',
+        title: 'Меблі зі шкіри',
+        note: 'Шкіра та екошкіра',
+        price: '1000 грн/од.',
+        photo: 'photos/hero.jpg', // TODO: фото шкіряного дивана чи крісла
         pos: '30% 50%',
-        list: ['Офісні крісла та стільці', 'Мʼякі зони й пуфи', 'Тканинні перегородки', 'Робота вночі та у вихідні'],
+        list: [
+          'Аналіз матеріалу',
+          'Підбір засобу',
+          'Нанесення засобу',
+          'Обробка поверхні',
+          'Полоскання',
+          'Догляд кондиціонером для шкіри',
+        ],
       },
     ],
   },
   prices: {
-    title: 'Ціни',
-    mark: 'за м²',
-    colService: 'Послуга',
-    colPrice: 'Ціна, грн/м²',
-    groups: {
-      carpet: ['Офісний ковролін, короткий ворс', 'Ковролін із довгим ворсом', 'Ковролінова плитка'],
-      soft: ['Дивани та крісла', 'Матраци', 'Шкіра та екошкіра'],
-      office: ['Офісні крісла та стільці', 'Мʼякі зони, пуфи, банкетки', 'Тканинні перегородки'],
+    title: 'Ціни на',
+    mark: 'хімчистку',
+    carpet: {
+      title: 'Ковролін',
+      cols: ['Площа', 'Ціна'],
+      rows: ['50–100 м²', '100–300 м²', '300–1000 м²', 'понад 1000 м²'],
+      unit: 'грн/м²',
     },
-    groupTitles: { carpet: 'Ковролін', soft: 'Мʼякі меблі', office: 'Офісні меблі' },
-    from: 'від',
+    furniture: {
+      title: 'Мʼякі меблі',
+      cols: ['Послуга', 'Ціна'],
+      rows: [
+        ['Офісні крісла, стільці та пуфи', 'грн/од.'],
+        ['Дивани (текстиль)', 'грн/пос. місце'],
+        ['Крісла (шкіра та екошкіра)', 'грн/од.'],
+        ['Дивани (шкіра та екошкіра)', 'грн/пос. місце'],
+      ],
+    },
     minTitle: 'Мінімальне замовлення — від 50 м²',
-    minText: 'Ковролін і меблі можна обʼєднати в одне замовлення, щоб набрати потрібну площу.',
-    estTitle: 'Ціна орієнтовна, і ось чому',
-    estText: 'Остаточна сума залежить від площі, типу тканини та забруднення. Менеджер назве її під час дзвінка — без прихованих доплат.',
+    minText: 'Чим більша площа ковроліну, тим нижча ціна за квадратний метр.',
+    estTitle: 'Точну суму назве менеджер',
+    estText: 'Вона залежить від тканини та ступеня забруднення. Ціну погоджуємо до початку роботи, без прихованих доплат.',
   },
   results: {
     title: 'До та',
@@ -106,7 +137,19 @@ const uk = {
   clients: {
     title: 'Нам',
     mark: 'довіряють',
-    sub: 'Офіси, бізнес-центри, готелі та заклади Києва.',
+    sub: 'Бізнес-центри, ТРЦ і громадські простори Києва.',
+    prev: 'Попередні',
+    next: 'Наступні',
+    list: [
+      ['«Оскар»', 'Кінотеатр, ТРЦ «Гулівер»'],
+      ['«Форум»', 'Бізнес-центр'],
+      ['Музей математики', 'ВДНГ'],
+      ['«Поділ Плаза»', 'Бізнес-центр'],
+      ['«Парус»', 'Бізнес-центр'],
+      ['Михайлівська, 10', 'Бізнес-центр'],
+      ['«Астарта»', 'Бізнес-центр'],
+      ['Арена Сіті', 'Розважальний комплекс'],
+    ],
     casesTitle: 'Виконані роботи',
     cases: [
       { n: '420 м²', title: 'Офіс IT-компанії', text: 'Ковролін у відкритому просторі та переговорних', time: 'за 1 ніч' },
@@ -150,7 +193,7 @@ const uk = {
     consent: 'Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.',
     close: 'Закрити',
   },
-  footer: 'Хімчистка ковроліну, мʼяких та офісних меблів. Київ та область.',
+  footer: 'Хімчистка ковроліну, мʼяких меблів і меблів зі шкіри. Київ та область.',
 }
 
 const en = {
@@ -169,8 +212,8 @@ const en = {
     mark: 'see right away',
     sub: 'We come to your office or home with professional equipment and clean on site. Kyiv and region, 24/7.',
     facts: [
-      ['from 35', 'UAH/m²'],
-      ['from 50', 'm² per order'],
+      ['from 50', 'UAH/m²'],
+      ['50 m²', 'min. order'],
       ['1 min', 'to call back'],
     ],
     prices: 'See prices',
@@ -182,7 +225,6 @@ const en = {
     title: 'What we',
     mark: 'clean',
     from: 'from',
-    unit: 'UAH/m²',
     included: 'What’s included',
     hide: 'Hide',
     calc: 'Get a price',
@@ -190,42 +232,74 @@ const en = {
       {
         id: 'carpet',
         title: 'Carpet cleaning',
+        note: 'Offices, business centres, malls',
+        price: '50 UAH/m²',
         photo: 'photos/office.jpg',
         pos: '50% 60%',
-        list: ['Dry vacuuming', 'Stain removal', 'Hot water extraction', 'Drying and deodorising'],
+        list: [
+          'Dry vacuuming',
+          'Stain analysis and treatment',
+          'Rotary cleaning with professional products',
+          'Dirt extraction from the whole area',
+          'Rinsing with a second extraction',
+        ],
       },
       {
         id: 'soft',
         title: 'Upholstery',
+        note: 'Sofas, armchairs, chairs, poufs. No mattresses',
+        price: '250 UAH/item',
         photo: 'photos/sofa.jpg',
         pos: '60% 50%',
-        list: ['Sofas, armchairs, mattresses', 'Fabric, velour, leather', 'Enzyme stain removal', 'Odour removal'],
+        list: [
+          'Surface analysis and stain product choice',
+          'Stain removal',
+          'Product applied to the whole surface',
+          'Mechanical agitation of the product',
+          'Rinsing and dirt extraction',
+        ],
       },
       {
-        id: 'office',
-        title: 'Office furniture',
+        id: 'leather',
+        title: 'Leather furniture',
+        note: 'Leather and faux leather',
+        price: '1000 UAH/item',
         photo: 'photos/hero.jpg',
         pos: '30% 50%',
-        list: ['Office chairs', 'Lounge areas and poufs', 'Fabric partitions', 'Nights and weekends'],
+        list: [
+          'Material analysis',
+          'Product choice',
+          'Product application',
+          'Surface treatment',
+          'Rinsing',
+          'Leather conditioner',
+        ],
       },
     ],
   },
   prices: {
-    title: 'Prices',
-    mark: 'per m²',
-    colService: 'Service',
-    colPrice: 'Price, UAH/m²',
-    groups: {
-      carpet: ['Office carpet, short pile', 'Long-pile carpet', 'Carpet tiles'],
-      soft: ['Sofas and armchairs', 'Mattresses', 'Leather and faux leather'],
-      office: ['Office chairs', 'Lounge areas, poufs, benches', 'Fabric partitions'],
+    title: 'Our',
+    mark: 'prices',
+    carpet: {
+      title: 'Carpet',
+      cols: ['Area', 'Price'],
+      rows: ['50–100 m²', '100–300 m²', '300–1000 m²', 'over 1000 m²'],
+      unit: 'UAH/m²',
     },
-    groupTitles: { carpet: 'Carpet', soft: 'Upholstery', office: 'Office furniture' },
-    from: 'from',
+    furniture: {
+      title: 'Upholstered furniture',
+      cols: ['Service', 'Price'],
+      rows: [
+        ['Office chairs, chairs and poufs', 'UAH/item'],
+        ['Sofas (fabric)', 'UAH/seat'],
+        ['Armchairs (leather, faux leather)', 'UAH/item'],
+        ['Sofas (leather, faux leather)', 'UAH/seat'],
+      ],
+    },
     minTitle: 'Minimum order — from 50 m²',
-    minText: 'Carpet and furniture can be combined in one order to reach the minimum area.',
-    estTitle: 'Prices are approximate, here’s why',
-    estText: 'The final price depends on the area, fabric and how dirty it is. The manager confirms it on the call, with no hidden extras.',
+    minText: 'The larger the carpet area, the lower the price per square metre.',
+    estTitle: 'The manager confirms the exact price',
+    estText: 'It depends on the fabric and how dirty it is. We agree the price before we start, with no hidden extras.',
   },
   results: {
     title: 'Before and',
@@ -243,7 +317,19 @@ const en = {
   clients: {
     title: 'Trusted by',
     mark: 'our clients',
-    sub: 'Offices, business centres, hotels and restaurants in Kyiv.',
+    sub: 'Business centres, malls and public venues in Kyiv.',
+    prev: 'Previous',
+    next: 'Next',
+    list: [
+      ['Oscar', 'Cinema, Gulliver mall'],
+      ['Forum', 'Business centre'],
+      ['Museum of Mathematics', 'VDNH'],
+      ['Podil Plaza', 'Business centre'],
+      ['Parus', 'Business centre'],
+      ['Mykhailivska, 10', 'Business centre'],
+      ['Astarta', 'Business centre'],
+      ['Arena City', 'Entertainment complex'],
+    ],
     casesTitle: 'Completed projects',
     cases: [
       { n: '420 m²', title: 'IT company office', text: 'Carpet in open space and meeting rooms', time: 'in 1 night' },
@@ -287,11 +373,12 @@ const en = {
     consent: 'By pressing the button you agree to the processing of your personal data.',
     close: 'Close',
   },
-  footer: 'Carpet, upholstery and office furniture cleaning. Kyiv and region.',
+  footer: 'Carpet, upholstery and leather furniture cleaning. Kyiv and region.',
 }
 
-// TODO: реальні логотипи клієнтів (зараз — назви-приклади)
-export const clients = ['Horizon BC', 'IT Hub', 'Coworking 12', 'Hotel Dnipro', 'Zerno Café', 'Vita Clinic']
+// Логотипи клієнтів: файли кладіть у public/clients/ і вкажіть шлях (порядок — як у clients.list).
+// Поки файлу немає (null), показуємо монограму.
+// TODO: отримати від замовника логотипи та дозвіл на їх використання
+export const clientLogos = [null, null, null, null, null, null, null, null]
 
 export const content = { uk, en }
-export { priceRows }

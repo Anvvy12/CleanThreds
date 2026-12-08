@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { company, clients, priceRows } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import { company, clientLogos, prices } from '../content'
 import { useLang } from '../i18n'
 import { track } from '../lib/analytics'
 import LeadForm from './LeadForm'
@@ -179,19 +179,17 @@ function ServiceCard({ s, onCall }) {
       <div className="card__photo">
         <img src={s.photo} alt={s.title} style={{ objectPosition: s.pos }} loading="lazy" />
         {open && (
-          <ul className="card__list">
+          <ol className="card__list">
             {s.list.map((i) => (
-              <li key={i}>
-                <CheckIcon />
-                {i}
-              </li>
+              <li key={i}>{i}</li>
             ))}
-          </ul>
+          </ol>
         )}
       </div>
       <h3>{s.title}</h3>
+      <p className="card__note">{s.note}</p>
       <p className="card__price">
-        {t.from} {priceRows[s.id][0]} {t.unit}
+        {t.from} {s.price}
       </p>
       <div className="card__btns">
         <button className="btn btn--outline btn--sm" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -229,56 +227,70 @@ export function Services({ onCall }) {
   )
 }
 
+function PriceTable({ icon, title, cols, rows }) {
+  return (
+    <div className="ptable">
+      <h3 className="ptable__title">
+        <span className="ptable__icon">
+          <LineIcon name={icon} />
+        </span>
+        {title}
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{cols[0]}</th>
+            <th scope="col">{cols[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, price, unit]) => (
+            <tr key={label}>
+              <td>{label}</td>
+              <td className="ptable__price">
+                <b>{price}</b> {unit}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function Prices({ onCall }) {
   const { c } = useLang()
   const p = c.prices
+  const carpet = p.carpet.rows.map((label, i) => [label, prices.carpet[i], p.carpet.unit])
+  const furniture = p.furniture.rows.map(([label, unit], i) => [label, prices.furniture[i], unit])
   return (
     <section className="band" id="prices">
       <div className="wrap">
         <Title text={p.title} mark={p.mark} />
-        <div className="prices">
-          <div className="ptable" role="table" aria-label={`${p.title} ${p.mark}`}>
-            <div className="ptable__head" role="row">
-              <span role="columnheader">{p.colService}</span>
-              <span role="columnheader">{p.colPrice}</span>
+        <div className="ptables">
+          <PriceTable icon="area" title={p.carpet.title} cols={p.carpet.cols} rows={carpet} />
+          <PriceTable icon="sofa" title={p.furniture.title} cols={p.furniture.cols} rows={furniture} />
+        </div>
+        <div className="pinfo">
+          <div className="pinfo__item">
+            <span className="pinfo__icon">
+              <LineIcon name="drop" />
+            </span>
+            <div>
+              <h3>{p.minTitle}</h3>
+              <p>{p.minText}</p>
             </div>
-            {Object.keys(p.groups).map((g) => (
-              <div key={g} className="ptable__group" role="rowgroup">
-                <div className="ptable__gtitle" role="row">
-                  <span role="cell">{p.groupTitles[g]}</span>
-                </div>
-                {p.groups[g].map((name, i) => (
-                  <div key={name} className="ptable__row" role="row">
-                    <span role="cell">{name}</span>
-                    <span role="cell" className="ptable__price">
-                      {p.from} <b>{priceRows[g][i]}</b>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))}
           </div>
-          <div className="pinfo">
-            <div className="pinfo__item">
-              <span className="pinfo__icon">
-                <LineIcon name="area" />
-              </span>
-              <div>
-                <h3>{p.minTitle}</h3>
-                <p>{p.minText}</p>
-              </div>
+          <div className="pinfo__item">
+            <span className="pinfo__icon">
+              <LineIcon name="wave" />
+            </span>
+            <div>
+              <h3>{p.estTitle}</h3>
+              <p>{p.estText}</p>
             </div>
-            <div className="pinfo__item">
-              <span className="pinfo__icon">
-                <LineIcon name="wave" />
-              </span>
-              <div>
-                <h3>{p.estTitle}</h3>
-                <p>{p.estText}</p>
-              </div>
-            </div>
-            <CallButton onClick={() => onCall('prices')} className="pinfo__btn" />
           </div>
+          <CallButton onClick={() => onCall('prices')} className="pinfo__btn" />
         </div>
       </div>
     </section>
@@ -340,6 +352,77 @@ export function Results() {
   )
 }
 
+// Монограма, поки немає файлу логотипа: перші літери слів назви
+function monogram(name) {
+  const words = name.replace(/[«»"]/g, '').split(/[\s,]+/).filter((w) => /^\p{L}/u.test(w))
+  return words
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase()
+}
+
+function ClientCarousel({ items, prev, next }) {
+  const track = useRef(null)
+  const paused = useRef(false)
+
+  function step(dir) {
+    const el = track.current
+    if (!el) return
+    const card = el.querySelector('li')
+    const w = card ? card.getBoundingClientRect().width + 16 : el.clientWidth
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4
+    const atStart = el.scrollLeft <= 4
+    if (dir > 0 && atEnd) el.scrollTo({ left: 0, behavior: 'smooth' })
+    else if (dir < 0 && atStart) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' })
+    else el.scrollBy({ left: dir * w, behavior: 'smooth' })
+  }
+
+  // Автопрокрутка кожні 3 с; пауза при наведенні, фокусі чи дотику; вимкнена при prefers-reduced-motion
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => {
+      if (!paused.current && !document.hidden) step(1)
+    }, 3000)
+    return () => clearInterval(id)
+  }, [])
+
+  const pause = (v) => () => (paused.current = v)
+
+  return (
+    <div
+      className="carousel"
+      onMouseEnter={pause(true)}
+      onMouseLeave={pause(false)}
+      onFocus={pause(true)}
+      onBlur={pause(false)}
+      onTouchStart={pause(true)}
+    >
+      <button className="carousel__btn carousel__btn--prev" aria-label={prev} onClick={() => step(-1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+      </button>
+      <ul className="carousel__track" ref={track}>
+        {items.map(([name, caption], i) => (
+          <li key={name} className="client">
+            <span className={`client__logo client__logo--${i % 3}`}>
+              {clientLogos[i] ? <img src={clientLogos[i]} alt="" loading="lazy" /> : monogram(name)}
+            </span>
+            <b className="client__name">{name}</b>
+            <span className="client__caption">{caption}</span>
+          </li>
+        ))}
+      </ul>
+      <button className="carousel__btn carousel__btn--next" aria-label={next} onClick={() => step(1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  )
+}
+
 export function Clients() {
   const { c } = useLang()
   const k = c.clients
@@ -348,11 +431,7 @@ export function Clients() {
       <div className="wrap">
         <Title text={k.title} mark={k.mark} />
         <p className="lead">{k.sub}</p>
-        <ul className="logos">
-          {clients.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
+        <ClientCarousel items={k.list} prev={k.prev} next={k.next} />
         <h3 className="subtitle">{k.casesTitle}</h3>
         <div className="cases">
           {k.cases.map((x) => (

@@ -38,6 +38,7 @@ const lineIcons = {
   air: 'M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3',
   wave: 'M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0',
   area: 'M4 4h16v16H4zM4 9h16M9 4v16',
+  sofa: 'M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3v-4ZM5 17v2M19 17v2',
 }
 
 export function LineIcon({ name }) {
@@ -48,15 +49,26 @@ export function LineIcon({ name }) {
   )
 }
 
+// Логотип «Чист нитка»: вішак із хімчистки + іскра чистоти, мінімалістично
+export function LogoMark() {
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#22c483" />
+      <g fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17.2 13.2a2.8 2.8 0 1 1 4 2.5c-.8.4-1.2 1-1.2 1.9v1" />
+        <path d="M20 18.6 8.6 27c-.7.5-.3 1.6.6 1.6h21.6c.9 0 1.3-1.1.6-1.6L20 18.6Z" />
+      </g>
+      <path d="M30 5.5c.45 2.5 1.5 3.55 4 4-2.5.45-3.55 1.5-4 4-.45-2.5-1.5-3.55-4-4 2.5-.45 3.55-1.5 4-4Z" fill="#fff" />
+    </svg>
+  )
+}
+
 export function Logo() {
   return (
-    <a href="#top" className="logo" aria-label="Clean Threads">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M20 3C13 12 8 18 8 25a12 12 0 0 0 24 0c0-7-5-13-12-22Z" fill="#22c483" />
-        <path d="M14 26a6 6 0 0 0 6 6" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />
-      </svg>
+    <a href="#top" className="logo" aria-label="Чист нитка">
+      <LogoMark />
       <span>
-        Clean <b>Threads</b>
+        Чист <b>нитка</b>
       </span>
     </a>
   )
