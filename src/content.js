@@ -1,11 +1,11 @@
 // Усі дані та тексти сайту. Значення з TODO — приклади: замініть реальними даними замовника.
 
 export const company = {
-  name: 'Чист нитка',
+  name: 'Чиста нитка',
   phone: '+380 67 000 00 00', // TODO
   phoneHref: 'tel:+380670000000', // TODO
   viber: 'viber://chat?number=%2B380670000000', // TODO
-  telegram: 'https://t.me/chystnytka', // TODO
+  telegram: 'https://t.me/chystanytka', // TODO
   minOrder: 50,
 }
 
@@ -193,7 +193,7 @@ const uk = {
     consent: 'Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.',
     close: 'Закрити',
   },
-  footer: 'Хімчистка ковроліну, мʼяких меблів і меблів зі шкіри. Київ та область.',
+  footer: 'Клінінгова компанія: хімчистка ковроліну, мʼяких меблів і меблів зі шкіри. Київ та область.',
 }
 
 const en = {
@@ -373,7 +373,7 @@ const en = {
     consent: 'By pressing the button you agree to the processing of your personal data.',
     close: 'Close',
   },
-  footer: 'Carpet, upholstery and leather furniture cleaning. Kyiv and region.',
+  footer: 'Cleaning company: carpet, upholstery and leather furniture. Kyiv and region.',
 }
 
 // Логотипи клієнтів: файли кладіть у public/clients/ і вкажіть шлях (порядок — як у clients.list).

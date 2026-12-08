@@ -49,26 +49,27 @@ export function LineIcon({ name }) {
   )
 }
 
-// Логотип «Чист нитка»: вішак із хімчистки + іскра чистоти, мінімалістично
+// Логотип «Чиста нитка»: килим із бахромою (нитки) + іскра чистоти, мінімалістично
 export function LogoMark() {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true">
       <rect width="40" height="40" rx="12" fill="#22c483" />
-      <g fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17.2 13.2a2.8 2.8 0 1 1 4 2.5c-.8.4-1.2 1-1.2 1.9v1" />
-        <path d="M20 18.6 8.6 27c-.7.5-.3 1.6.6 1.6h21.6c.9 0 1.3-1.1.6-1.6L20 18.6Z" />
+      <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 2)">
+        <path d="M14 12.5h19l-6 12H8Z" strokeWidth="2.3" />
+        <path d="M15.1 20c1.6-1.7 3.2-1.7 4.6 0s3 1.7 4.6 0" strokeWidth="2" />
+        <path d="M10 24.5V28M13.9 24.5V28M17.8 24.5V28M21.7 24.5V28M25.6 24.5V28" strokeWidth="1.6" />
       </g>
-      <path d="M30 5.5c.45 2.5 1.5 3.55 4 4-2.5.45-3.55 1.5-4 4-.45-2.5-1.5-3.55-4-4 2.5-.45 3.55-1.5 4-4Z" fill="#fff" />
+      <path d="M30.5 4.5c.45 2.5 1.5 3.55 4 4-2.5.45-3.55 1.5-4 4-.45-2.5-1.5-3.55-4-4 2.5-.45 3.55-1.5 4-4Z" fill="#fff" />
     </svg>
   )
 }
 
 export function Logo() {
   return (
-    <a href="#top" className="logo" aria-label="Чист нитка">
+    <a href="#top" className="logo" aria-label="Чиста нитка">
       <LogoMark />
       <span>
-        Чист <b>нитка</b>
+        Чиста <b>нитка</b>
       </span>
     </a>
   )

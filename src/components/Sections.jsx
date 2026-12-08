@@ -179,11 +179,14 @@ function ServiceCard({ s, onCall }) {
       <div className="card__photo">
         <img src={s.photo} alt={s.title} style={{ objectPosition: s.pos }} loading="lazy" />
         {open && (
-          <ol className="card__list">
+          <ul className="card__list">
             {s.list.map((i) => (
-              <li key={i}>{i}</li>
+              <li key={i}>
+                <CheckIcon />
+                {i}
+              </li>
             ))}
-          </ol>
+          </ul>
         )}
       </div>
       <h3>{s.title}</h3>

@@ -16,8 +16,8 @@ import {
 import CallbackModal from './components/CallbackModal'
 
 const TITLES = {
-  uk: 'Хімчистка ковроліну та меблів — Чист нитка',
-  en: 'Carpet and furniture cleaning — Chyst Nytka',
+  uk: 'Хімчистка ковроліну та меблів — Чиста нитка',
+  en: 'Carpet and furniture cleaning — Chysta Nytka',
 }
 
 export default function App() {
