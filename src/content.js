@@ -5,6 +5,7 @@ export const company = {
   phone: '+380 97 134 94 51',
   phoneHref: 'tel:+380971349451',
   viber: 'viber://chat?number=%2B380971349451',
+  whatsapp: 'https://wa.me/380971349451',
   telegram: 'https://t.me/chystanytka', // TODO
   minOrder: 50,
 }
@@ -34,12 +35,12 @@ const uk = {
     facts: [
       ['від 50', 'грн/м²'],
       ['50 м²', 'мін. замовлення'],
-      ['1 хв', 'до дзвінка'],
+      ['60 сек', 'до дзвінка'],
     ],
     prices: 'Дізнатися ціни',
     alt: 'Клінер чистить мʼякий пуф екстрактором',
-    badge1: ['Безпечна хімія', 'для дітей і тварин'],
-    badge2: ['Передзвонимо за 1 хв', 'менеджер онлайн'],
+    badge1: ['Гіпоалергенна хімія', 'безпечна для дітей і тварин'],
+    badge2: ['Передзвонимо за 60 сек', 'менеджер онлайн'],
   },
   services: {
     title: 'Що ми',
@@ -176,7 +177,7 @@ const uk = {
   },
   form: {
     title: 'Замовити дзвінок',
-    sub: 'Передзвонимо за хвилину та назвемо вартість.',
+    sub: 'Передзвонимо за 60 секунд та назвемо вартість.',
     name: 'Імʼя',
     namePh: 'Як до вас звертатися',
     phone: 'Телефон',
@@ -185,7 +186,7 @@ const uk = {
     sending: 'Надсилаємо…',
     fail: 'Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам.',
     doneTitle: 'Дякуємо! Заявку прийнято',
-    doneText: 'Менеджер передзвонить вам протягом хвилини.',
+    doneText: 'Менеджер передзвонить вам протягом 60 секунд.',
     again: 'Надіслати ще одну',
     ok: 'Добре',
     consent: 'Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.',
@@ -212,12 +213,12 @@ const en = {
     facts: [
       ['from 50', 'UAH/m²'],
       ['50 m²', 'min. order'],
-      ['1 min', 'to call back'],
+      ['60 sec', 'to call back'],
     ],
     prices: 'See prices',
     alt: 'Cleaner cleaning an upholstered ottoman with an extractor',
-    badge1: ['Safe products', 'for kids and pets'],
-    badge2: ['Call back in 1 min', 'manager online'],
+    badge1: ['Hypoallergenic products', 'safe for kids and pets'],
+    badge2: ['Call back in 60 sec', 'manager online'],
   },
   services: {
     title: 'What we',
@@ -354,7 +355,7 @@ const en = {
   },
   form: {
     title: 'Request a call',
-    sub: 'We call back within a minute and tell you the price.',
+    sub: 'We call back within 60 seconds and tell you the price.',
     name: 'Name',
     namePh: 'Your name',
     phone: 'Phone',
@@ -363,7 +364,7 @@ const en = {
     sending: 'Sending…',
     fail: 'Could not send. Please try again or call us.',
     doneTitle: 'Thank you! Request received',
-    doneText: 'A manager will call you back within a minute.',
+    doneText: 'A manager will call you back within 60 seconds.',
     again: 'Send another',
     ok: 'OK',
     consent: 'By pressing the button you agree to the processing of your personal data.',

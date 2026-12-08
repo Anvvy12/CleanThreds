@@ -3,7 +3,7 @@ import { company, clientLogos, prices } from '../content'
 import { useLang } from '../i18n'
 import { track } from '../lib/analytics'
 import LeadForm from './LeadForm'
-import { PhoneIcon, TgIcon, ViberIcon, CheckIcon, LineIcon, Logo } from './icons'
+import { PhoneIcon, TgIcon, ViberIcon, WhatsAppIcon, CheckIcon, LineIcon, Logo } from './icons'
 
 const YEAR = new Date().getFullYear()
 
@@ -35,24 +35,30 @@ function PhoneLink({ className = '', place, children }) {
   )
 }
 
+const MESSENGERS = [
+  { id: 'telegram', label: 'Telegram', Icon: TgIcon, external: true },
+  { id: 'viber', label: 'Viber', Icon: ViberIcon },
+  { id: 'whatsapp', label: 'WhatsApp', Icon: WhatsAppIcon, external: true },
+]
+
+// Кнопки месенджерів: у шапці — круглі іконки, у контактах (big) — з підписами
 function Messengers({ place, big }) {
   return (
     <div className={`msgs ${big ? 'msgs--big' : ''}`}>
-      <a
-        className="msg msg--tg"
-        href={company.telegram}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Telegram"
-        onClick={() => track('telegram_click', { place })}
-      >
-        <TgIcon />
-        {big && 'Telegram'}
-      </a>
-      <a className="msg msg--viber" href={company.viber} aria-label="Viber" onClick={() => track('viber_click', { place })}>
-        <ViberIcon />
-        {big && 'Viber'}
-      </a>
+      {MESSENGERS.map(({ id, label, Icon, external }) => (
+        <a
+          key={id}
+          className={`msg msg--${id}`}
+          href={company[id]}
+          aria-label={label}
+          title={label}
+          {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+          onClick={() => track(`${id}_click`, { place })}
+        >
+          <Icon />
+          {big && label}
+        </a>
+      ))}
     </div>
   )
 }
@@ -84,21 +90,11 @@ export function Header({ onCall }) {
           </button>
         </nav>
         <div className="header__right">
-          <div className="phone-pill">
-            <PhoneLink className="phone-pill__num" place="header" />
-            <a
-              href={company.telegram}
-              aria-label="Telegram"
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => track('telegram_click', { place: 'header' })}
-            >
-              <TgIcon />
-            </a>
-            <a href={company.viber} aria-label="Viber" onClick={() => track('viber_click', { place: 'header' })}>
-              <ViberIcon />
-            </a>
-          </div>
+          <PhoneLink className="phone-pill" place="header">
+            <PhoneIcon />
+            <span className="phone-pill__num">{company.phone}</span>
+          </PhoneLink>
+          <Messengers place="header" />
           <button
             className="lang"
             onClick={() => setLang(lang === 'uk' ? 'en' : 'uk')}

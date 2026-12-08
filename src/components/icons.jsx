@@ -14,10 +14,37 @@ export function TgIcon() {
   )
 }
 
+// Слухавка всередині іконок месенджерів (та сама форма, що й PhoneIcon, зменшена)
+const HANDSET =
+  'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z'
+
 export function ViberIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2C6.9 2 3 5.4 3 10.2c0 2.7 1.3 5 3.4 6.5V21l3.3-2.1c.7.1 1.5.2 2.3.2 5.1 0 9-3.4 9-8.2S17.1 2 12 2Zm4.6 11.3c-.2.6-1.1 1.1-1.6 1.1-.4.1-1-.1-2.9-1-2.4-1.2-3.9-3.7-4-3.9-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1.9 2 1.2 2.3 1.3.3.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.6-.1 1.2Z" />
+      <path
+        d="M7 3h10a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4h-4.5L8 21v-3.5H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      <path d={HANDSET} transform="translate(7.2 5.6) scale(.4)" />
+      <path d="M13.5 6.8a3.3 3.3 0 0 1 3 3M13.3 4.9a5.3 5.3 0 0 1 5 5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 20.5l1.3-4A8.6 8.6 0 1 1 8.6 19.4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      <path d={HANDSET} transform="translate(7 6.7) scale(.43)" />
     </svg>
   )
 }

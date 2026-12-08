@@ -19,7 +19,7 @@ npm run lint
 
 | Що | Де |
 |---|---|
-| Телефон, Viber, Telegram, мінімальне замовлення | `src/content.js` → `company` |
+| Телефон, Telegram, Viber, WhatsApp, мінімальне замовлення | `src/content.js` → `company` |
 | Ціни | `src/content.js` → `prices` (числа), назви рядків — у `content.uk/en.prices` |
 | Клієнти | назви й підписи — `content.uk/en.clients.list`, логотипи — `clientLogos` + файли в `public/clients/` |
 | Усі тексти UA/EN, кейси | `src/content.js` → `content.uk` / `content.en` |
@@ -47,7 +47,7 @@ npm run lint
 | `generate_lead` | успішна відправка форми (`source` — яка кнопка) |
 | `callback_open` | відкриття модалки «Замовити дзвінок» |
 | `phone_click` | клік по номеру (`place`) |
-| `viber_click`, `telegram_click` | клік по месенджеру |
+| `telegram_click`, `viber_click`, `whatsapp_click` | клік по месенджеру |
 | `section_view` | секція з’явилась на екрані |
 
 `generate_lead` варто позначити в GA4 як ключову подію (конверсію).

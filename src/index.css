@@ -76,11 +76,11 @@ svg { flex: none; }
 .nav a:hover { background: var(--blue); color: #fff; }
 .nav__call, .nav__lang { display: none; }
 .header__right { display: flex; align-items: center; gap: 10px; }
-.phone-pill { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 20px; border-radius: 999px; background: var(--green); color: #fff; }
-.phone-pill__num { font: 700 15px/1 var(--head); white-space: nowrap; margin-right: 4px; }
-.phone-pill a { display: inline-flex; }
-.phone-pill svg { width: 19px; height: 19px; fill: #fff; }
-.phone-pill a:hover svg { opacity: .8; }
+.phone-pill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--green); color: #fff; transition: filter .2s; }
+.phone-pill:hover { filter: brightness(1.06); }
+.phone-pill svg { width: 18px; height: 18px; fill: #fff; flex: none; }
+.phone-pill__num { font: 700 15px/1 var(--head); white-space: nowrap; }
+.header__right .msgs { flex-wrap: nowrap; gap: 8px; }
 .lang { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font: 700 13px/1 var(--head); cursor: pointer; }
 .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 11px; border: 0; background: none; cursor: pointer; }
 .burger span { height: 2px; border-radius: 2px; background: var(--ink); }
@@ -223,8 +223,9 @@ svg { flex: none; }
 .msg { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; border-radius: 999px; color: #fff; font: 700 15px/1 var(--head); }
 .msg svg { width: 22px; height: 22px; fill: currentColor; }
 .msgs--big .msg { height: 52px; padding: 0 22px; }
-.msg--tg { background: #229ed9; }
+.msg--telegram { background: #229ed9; }
 .msg--viber { background: #7360f2; }
+.msg--whatsapp { background: #25d366; }
 .msg:hover { filter: brightness(1.1); }
 .contacts__card { padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45); }
 
@@ -285,8 +286,11 @@ svg { flex: none; }
 /* Телефон */
 @media (max-width: 600px) {
   .header__row { gap: 10px; }
-  .phone-pill { padding: 0 14px; }
-  .phone-pill .phone-pill__num, .lang { display: none; }
+  .phone-pill, .lang { display: none; }
+  .header__right { gap: 8px; }
+  .header__right .msgs { gap: 6px; }
+  .header__right .msg { min-width: 36px; height: 36px; }
+  .header__right .msg svg { width: 19px; height: 19px; }
   .nav__lang { display: inline-flex; margin-top: 8px; }
   .logo { font-size: 17px; }
   .hero__sub { font-size: 16px; }
@@ -303,7 +307,9 @@ svg { flex: none; }
   .ptable td { font-size: 15px; }
   .ptable__price { white-space: normal; font-size: 13px; line-height: 1.2; }
   .ptable__price b { display: block; margin-bottom: 3px; }
-  .msgs--big .msg { flex: 1; }
+  .msgs--big { gap: 8px; }
+  .msgs--big .msg { flex: 1 1 0; padding: 0 10px; font-size: 14px; gap: 6px; }
+  .msgs--big .msg svg { width: 19px; height: 19px; }
   body { padding-bottom: 78px; }
   .mobile-bar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); }
   .mobile-bar .btn { flex: 1; }

@@ -15,7 +15,7 @@ export function initAnalytics() {
   window.gtag('config', GA_ID)
 }
 
-// Події: generate_lead, callback_open, phone_click, viber_click, telegram_click, section_view
+// Події: generate_lead, callback_open, phone_click, telegram_click, viber_click, whatsapp_click, section_view
 export function track(event, params = {}) {
   if (window.gtag) window.gtag('event', event, params)
   if (import.meta.env.DEV) console.info('[analytics]', event, params)
