@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { company, clientLogos, prices } from '../content'
 import { useLang } from '../i18n'
 import { track } from '../lib/analytics'
@@ -365,63 +365,25 @@ function monogram(name) {
     .toUpperCase()
 }
 
-function ClientCarousel({ items, prev, next }) {
-  const track = useRef(null)
-  const paused = useRef(false)
-
-  function step(dir) {
-    const el = track.current
-    if (!el) return
-    const card = el.querySelector('li')
-    const w = card ? card.getBoundingClientRect().width + 16 : el.clientWidth
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4
-    const atStart = el.scrollLeft <= 4
-    if (dir > 0 && atEnd) el.scrollTo({ left: 0, behavior: 'smooth' })
-    else if (dir < 0 && atStart) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' })
-    else el.scrollBy({ left: dir * w, behavior: 'smooth' })
-  }
-
-  // Автопрокрутка кожні 3 с; пауза при наведенні, фокусі чи дотику; вимкнена при prefers-reduced-motion
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => {
-      if (!paused.current && !document.hidden) step(1)
-    }, 3000)
-    return () => clearInterval(id)
-  }, [])
-
-  const pause = (v) => () => (paused.current = v)
-
+// Безкінечна стрічка клієнтів: список дубльовано, CSS зсуває його на половину ширини по колу.
+// Пауза при наведенні; при prefers-reduced-motion — звичайна горизонтальна прокрутка.
+function ClientMarquee({ items }) {
+  const renderItems = (copy) =>
+    items.map(([name, caption], i) => (
+      <li key={`${copy}-${name}`} className="client" aria-hidden={copy ? 'true' : undefined}>
+        <span className={`client__logo ${clientLogos[i] ? 'client__logo--img' : `client__logo--${i % 3}`}`}>
+          {clientLogos[i] ? <img src={clientLogos[i]} alt="" loading="lazy" /> : monogram(name)}
+        </span>
+        <b className="client__name">{name}</b>
+        <span className="client__caption">{caption}</span>
+      </li>
+    ))
   return (
-    <div
-      className="carousel"
-      onMouseEnter={pause(true)}
-      onMouseLeave={pause(false)}
-      onFocus={pause(true)}
-      onBlur={pause(false)}
-      onTouchStart={pause(true)}
-    >
-      <button className="carousel__btn carousel__btn--prev" aria-label={prev} onClick={() => step(-1)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
-          <path d="m15 5-7 7 7 7" />
-        </svg>
-      </button>
-      <ul className="carousel__track" ref={track}>
-        {items.map(([name, caption], i) => (
-          <li key={name} className="client">
-            <span className={`client__logo client__logo--${i % 3}`}>
-              {clientLogos[i] ? <img src={clientLogos[i]} alt="" loading="lazy" /> : monogram(name)}
-            </span>
-            <b className="client__name">{name}</b>
-            <span className="client__caption">{caption}</span>
-          </li>
-        ))}
+    <div className="marquee">
+      <ul className="marquee__track">
+        {renderItems(0)}
+        {renderItems(1)}
       </ul>
-      <button className="carousel__btn carousel__btn--next" aria-label={next} onClick={() => step(1)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="stroke-ico">
-          <path d="m9 5 7 7-7 7" />
-        </svg>
-      </button>
     </div>
   )
 }
@@ -434,7 +396,7 @@ export function Clients() {
       <div className="wrap">
         <Title text={k.title} mark={k.mark} />
         <p className="lead">{k.sub}</p>
-        <ClientCarousel items={k.list} prev={k.prev} next={k.next} />
+        <ClientMarquee items={k.list} />
         <h3 className="subtitle">{k.casesTitle}</h3>
         <div className="cases">
           {k.cases.map((x) => (

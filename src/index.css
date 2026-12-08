@@ -171,22 +171,24 @@ svg { flex: none; }
 .demo-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
 
 /* Клієнти */
-.carousel { position: relative; margin: 0 -6px; }
-.carousel__track { list-style: none; margin: 0; padding: 8px 6px 20px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.carousel__track::-webkit-scrollbar { display: none; }
-.client { flex: 0 0 calc((100% - 3 * 16px) / 4); scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px 22px; border-radius: 24px; background: #fff; border: 2px solid var(--mint-l); text-align: center; }
+.marquee { overflow: hidden; margin-inline: calc(50% - 50vw); padding: 8px 0 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 8px)); } }
+.client { flex: none; width: 260px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px 22px; border-radius: 24px; background: #fff; border: 2px solid var(--mint-l); text-align: center; }
 .client__logo { width: 76px; height: 76px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 50%; font: 800 24px/1 var(--head); letter-spacing: .02em; overflow: hidden; }
-.client__logo img { width: 100%; height: 100%; object-fit: contain; }
+.client__logo--img { width: 150px; border-radius: 0; }
+.client__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .client__logo--0 { background: #ecebfd; color: var(--blue); }
 .client__logo--1 { background: var(--mint-l); color: #13a06a; }
 .client__logo--2 { background: var(--soft); color: var(--ink); }
 .client__name { font: 700 17px/1.25 var(--head); }
 .client__caption { color: var(--muted); font-size: 14px; line-height: 1.35; }
-.carousel__btn { position: absolute; top: calc(50% - 6px); z-index: 2; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--blue); color: #fff; cursor: pointer; box-shadow: 0 8px 18px -6px rgba(58, 58, 232, .6); transform: translateY(-50%); transition: background .2s; }
-.carousel__btn:hover { background: #2a2ad0; }
-.carousel__btn svg { width: 22px; height: 22px; stroke-width: 2.6; }
-.carousel__btn--prev { left: -18px; }
-.carousel__btn--next { right: -18px; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { animation: none; padding-inline: 20px; }
+  .marquee__track > [aria-hidden] { display: none; }
+}
 .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .case { padding: 28px; border-radius: 28px; background: #fff; border: 2px solid var(--mint-l); box-shadow: 0 20px 40px -30px rgba(47, 53, 71, .35); }
 .case__n { font: 800 34px/1 var(--head); color: var(--blue); margin-bottom: 14px; white-space: nowrap; }
@@ -264,9 +266,6 @@ svg { flex: none; }
   .nav__call { display: inline-flex; margin-top: 8px; }
   .burger { display: flex; }
   .header__right { margin-left: auto; }
-  .client { flex-basis: calc((100% - 2 * 16px) / 3); }
-  .carousel__btn--prev { left: -4px; }
-  .carousel__btn--next { right: -4px; }
 }
 @media (max-width: 900px) {
   .hero__grid, .ptables, .chem, .contacts__grid { grid-template-columns: minmax(0, 1fr); }
@@ -296,8 +295,8 @@ svg { flex: none; }
   .badge--top { left: 0; top: 0; }
   .badge--bottom { right: 0; bottom: 0; }
   .ba-grid, .chem__list { grid-template-columns: minmax(0, 1fr); }
-  .client { flex-basis: 72%; }
-  .carousel__btn { display: none; }
+  .client { width: 210px; }
+  .marquee__track { animation-duration: 35s; }
   .ptable th, .ptable td { padding: 13px 14px; }
   .ptable td { font-size: 15px; }
   .ptable__price { white-space: normal; font-size: 13px; line-height: 1.2; }

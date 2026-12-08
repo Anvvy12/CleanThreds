@@ -2,9 +2,9 @@
 
 export const company = {
   name: 'Чиста нитка',
-  phone: '+380 67 000 00 00', // TODO
-  phoneHref: 'tel:+380670000000', // TODO
-  viber: 'viber://chat?number=%2B380670000000', // TODO
+  phone: '+380 97 134 94 51',
+  phoneHref: 'tel:+380971349451',
+  viber: 'viber://chat?number=%2B380971349451',
   telegram: 'https://t.me/chystanytka', // TODO
   minOrder: 50,
 }
@@ -138,8 +138,6 @@ const uk = {
     title: 'Нам',
     mark: 'довіряють',
     sub: 'Бізнес-центри, ТРЦ і громадські простори Києва.',
-    prev: 'Попередні',
-    next: 'Наступні',
     list: [
       ['«Оскар»', 'Кінотеатр, ТРЦ «Гулівер»'],
       ['«Форум»', 'Бізнес-центр'],
@@ -318,8 +316,6 @@ const en = {
     title: 'Trusted by',
     mark: 'our clients',
     sub: 'Business centres, malls and public venues in Kyiv.',
-    prev: 'Previous',
-    next: 'Next',
     list: [
       ['Oscar', 'Cinema, Gulliver mall'],
       ['Forum', 'Business centre'],
