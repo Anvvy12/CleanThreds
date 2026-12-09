@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 export function PhoneIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -77,16 +79,43 @@ export function LineIcon({ name }) {
 }
 
 // Логотип «Чиста нитка»: килим із бахромою (нитки) + іскра чистоти, мінімалістично
+// Знак логотипа: крапля + нитка-нескінченність + два крісла (без тексту)
 export function LogoMark() {
+  const clip = useId()
+  const drop = 'M70 5C70 5 48 34 48 57a22 22 0 0 0 44 0C92 34 70 5 70 5Z'
+  const band = 'M38 74C52 72 62 61 70 50S90 27 104 27'
+  const star = (x, y, r) =>
+    `M${x} ${y - r}l${r * 0.27} ${r * 0.73} ${r * 0.73} ${r * 0.27}-${r * 0.73} ${r * 0.27}L${x} ${y + r}l-${r * 0.27}-${r * 0.73}-${r * 0.73}-${r * 0.27} ${r * 0.73}-${r * 0.27}Z`
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="12" fill="#22c483" />
-      <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 2)">
-        <path d="M14 12.5h19l-6 12H8Z" strokeWidth="2.3" />
-        <path d="M15.1 20c1.6-1.7 3.2-1.7 4.6 0s3 1.7 4.6 0" strokeWidth="2" />
-        <path d="M10 24.5V28M13.9 24.5V28M17.8 24.5V28M21.7 24.5V28M25.6 24.5V28" strokeWidth="1.6" />
+    <svg viewBox="0 0 140 90" aria-hidden="true" className="logo__mark">
+      <defs>
+        <clipPath id={clip}>
+          <path d={drop} />
+        </clipPath>
+      </defs>
+      <path
+        d="M70 50C80 36 94 25 110 27C126 29 133 48 126 61C119 74 99 76 87 66C80 60 76 56 70 50C64 44 60 40 53 34C41 24 21 26 14 39C7 52 14 72 31 74C47 76 60 64 70 50Z"
+        fill="none"
+        stroke="#29a9dc"
+        strokeWidth="4"
+      />
+      <g fill="#fff" stroke="#1d3557" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="24" y="35" width="30" height="18" rx="4" />
+        <rect x="25" y="52" width="29" height="11" rx="3" />
+        <rect x="15" y="44" width="12" height="20" rx="6" />
+        <path d="M20 64v6M50 63v7" fill="none" />
+        <rect x="86" y="35" width="30" height="18" rx="4" />
+        <rect x="86" y="52" width="29" height="11" rx="3" />
+        <rect x="113" y="44" width="12" height="20" rx="6" />
+        <path d="M120 64v6M90 63v7" fill="none" />
       </g>
-      <path d="M30.5 4.5c.45 2.5 1.5 3.55 4 4-2.5.45-3.55 1.5-4 4-.45-2.5-1.5-3.55-4-4 2.5-.45 3.55-1.5 4-4Z" fill="#fff" />
+      <path d={drop} fill="#3bbbe8" stroke="#1d3557" strokeWidth="3" strokeLinejoin="round" />
+      <path clipPath={`url(#${clip})`} d={band} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
+      <path d={band} fill="none" stroke="#29a9dc" strokeWidth="4" strokeLinecap="round" />
+      <path d="M61 27C56 36 54 45 55 52" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".85" />
+      <path fill="#fff" d={star(80, 64, 5)} />
+      <path fill="#fff" d={star(73, 73.5, 3.5)} />
+      <path fill="#29a9dc" d={star(92, 10, 6)} />
     </svg>
   )
 }

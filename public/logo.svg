@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90">
+  <defs><clipPath id="drop"><path d="M70 5C70 5 48 34 48 57a22 22 0 0 0 44 0C92 34 70 5 70 5Z"/></clipPath></defs>
+  <path d="M70 50C80 36 94 25 110 27C126 29 133 48 126 61C119 74 99 76 87 66C80 60 76 56 70 50C64 44 60 40 53 34C41 24 21 26 14 39C7 52 14 72 31 74C47 76 60 64 70 50Z" fill="none" stroke="#29a9dc" stroke-width="4"/>
+  <g fill="#fff" stroke="#1d3557" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="24" y="35" width="30" height="18" rx="4"/>
+    <rect x="25" y="52" width="29" height="11" rx="3"/>
+    <rect x="15" y="44" width="12" height="20" rx="6"/>
+    <path d="M20 64v6M50 63v7" fill="none"/>
+    <rect x="86" y="35" width="30" height="18" rx="4"/>
+    <rect x="86" y="52" width="29" height="11" rx="3"/>
+    <rect x="113" y="44" width="12" height="20" rx="6"/>
+    <path d="M120 64v6M90 63v7" fill="none"/>
+  </g>
+  <path d="M70 5C70 5 48 34 48 57a22 22 0 0 0 44 0C92 34 70 5 70 5Z" fill="#3bbbe8" stroke="#1d3557" stroke-width="3" stroke-linejoin="round"/>
+  <path clip-path="url(#drop)" d="M38 74C52 72 62 61 70 50S90 27 104 27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M38 74C52 72 62 61 70 50S90 27 104 27" fill="none" stroke="#29a9dc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M61 27C56 36 54 45 55 52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path fill="#fff" d="M80 59l1.35 3.65 3.65 1.35-3.65 1.35L80 69l-1.35-3.65L75 64l3.65-1.35Z"/>
+  <path fill="#fff" d="M73 70l.95 2.55 2.55.95-2.55.95L73 77l-.95-2.55-2.55-.95 2.55-.95Z"/>
+  <path fill="#29a9dc" d="M92 4l1.6 4.4 4.4 1.6-4.4 1.6L92 16l-1.6-4.4-4.4-1.6 4.4-1.6Z"/>
+</svg>
