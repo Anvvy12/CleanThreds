@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { sendLead } from '../api/sendLead'
-import { normalizePhone } from '../lib/phone'
+import { normalizePhone, PHONE_PREFIX } from '../lib/phone'
 import { track } from '@/shared/analytics/analytics'
 import { useLang } from '@/shared/i18n'
 import { CheckIcon } from '@/shared/ui/icons'
@@ -11,7 +11,7 @@ export default function LeadForm({ source, autoFocus = false, onClose }) {
   const f = c.form
   const id = useId()
   const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
+  const [phone, setPhone] = useState(PHONE_PREFIX)
   const [error, setError] = useState(false)
   const [status, setStatus] = useState('idle') // idle | sending | done | fail
 
@@ -29,7 +29,7 @@ export default function LeadForm({ source, autoFocus = false, onClose }) {
       track('generate_lead', { method: 'callback_form', source })
       setStatus('done')
       setName('')
-      setPhone('')
+      setPhone(PHONE_PREFIX)
     } catch {
       setStatus('fail')
     }
@@ -83,7 +83,7 @@ export default function LeadForm({ source, autoFocus = false, onClose }) {
             setPhone(e.target.value)
             if (error) setError(false)
           }}
-          placeholder="+380 __ ___ __ __"
+          placeholder="+38 0__ ___ __ __"
           autoComplete="tel"
           aria-invalid={error}
           aria-describedby={error ? `${id}-e` : undefined}
