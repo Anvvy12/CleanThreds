@@ -79,43 +79,52 @@ export function LineIcon({ name }) {
 }
 
 // Логотип «Чиста нитка»: килим із бахромою (нитки) + іскра чистоти, мінімалістично
-// Знак логотипа: крапля + нитка-нескінченність + два крісла (без тексту)
+// Знак логотипа (без тексту): крапля, нитка-нескінченність, два крісла.
+// Геометрія знята з оригінального макета (координати 1024×1024), viewBox обрізаний по знаку.
+const MARK = {
+  navy: '#132d50',
+  ring: '#1f9cbc',
+  drop: 'M511 272C490 308 408 400 408 477A103.5 103.5 0 0 0 614 477C614 400 532 308 511 272Z',
+  thread: 'M458 366C455.8 364.5 450.8 359.7 445 357C439.2 354.3 433.0 352.2 423 350C413.0 347.8 398.0 343.8 385 344C372.0 344.2 355.8 347.7 345 351C334.2 354.3 326.8 359.8 320 364C313.2 368.2 308.5 372.0 304 376C299.5 380.0 296.2 384.0 293 388C289.8 392.0 287.5 396.0 285 400C282.5 404.0 280.0 408.0 278 412C276.0 416.0 274.7 418.0 273 424C271.3 430.0 269.0 440.0 268 448C267.0 456.0 266.6 464.0 267 472C267.4 480.0 268.3 488.0 270.5 496C272.7 504.0 275.7 512.0 280 520C284.3 528.0 291.5 538.0 296.5 544C301.5 550.0 304.9 552.2 310 556C315.1 559.8 320.3 564.2 327 567C333.7 569.8 340.3 572.2 350 572.5C359.7 572.8 374.5 571.8 385 569C395.5 566.2 405.3 560.2 413 556C420.7 551.8 425.3 548.0 431 544C436.7 540.0 440.2 538.0 447 532C453.8 526.0 462.8 518.0 472 508C481.2 498.0 492.7 484.0 502 472C511.3 460.0 518.6 448.0 528 436C537.4 424.0 549.0 410.0 558.5 400C568.0 390.0 574.8 384.0 585 376C595.2 368.0 607.2 357.7 620 352C632.8 346.3 649.2 342.0 662 342C674.8 342.0 687.5 348.3 697 352C706.5 355.7 711.7 358.0 719 364C726.3 370.0 735.6 380.0 741 388C746.4 396.0 749.0 403.0 751.5 412C754.0 421.0 756.0 432.0 756 442C756.0 452.0 753.8 463.0 751.5 472C749.2 481.0 746.8 488.0 742 496C737.2 504.0 728.5 513.0 722.5 520C716.5 527.0 710.8 533.3 706 538C701.2 542.7 696.0 546.3 694 548',
+  band: 'M431 544C433.7 542.0 440.2 538.0 447 532C453.8 526.0 462.8 518.0 472 508C481.2 498.0 492.7 484.0 502 472C511.3 460.0 518.6 448.0 528 436C537.4 424.0 549.0 410.0 558.5 400C568.0 390.0 578.1 382.0 585 376C591.9 370.0 597.5 366.0 600 364',
+  chairFill: 'M348 400Q348 391 357 391H432L412 550H337Q319 550 319 532V494L303 470V460C303 446 313 437 330 437H348Z',
+  chairLines: 'M348 434V403Q348 391 360 391H432M319 532V494Q319 486 311 481Q303 476 303 464V460C303 446 313 437 330 437H350Q369 437 369 456V476H395M334 452Q346 451 346 465V478Q346 488 356 487Q365 486 369 476M351 489V509Q351 516 359 516H399M319 532Q319 550 337 550H412',
+  stars: [
+    ['M552 491Q556.16 512.84 578 517Q556.16 521.16 552 543Q547.84 521.16 526 517Q547.84 512.84 552 491Z', '#fff'],
+    ['M580.5 449Q583.38 464.12 598.5 467Q583.38 469.88 580.5 485Q577.62 469.88 562.5 467Q577.62 464.12 580.5 449Z', '#fff'],
+    ['M590 271Q594.96 297.04 621 302Q594.96 306.96 590 333Q585.04 306.96 559 302Q585.04 297.04 590 271Z', '#0ab6d7'],
+  ],
+}
+
 export function LogoMark() {
-  const clip = useId()
-  const drop = 'M70 5C70 5 48 34 48 57a22 22 0 0 0 44 0C92 34 70 5 70 5Z'
-  const band = 'M38 74C52 72 62 61 70 50S90 27 104 27'
-  const star = (x, y, r) =>
-    `M${x} ${y - r}l${r * 0.27} ${r * 0.73} ${r * 0.73} ${r * 0.27}-${r * 0.73} ${r * 0.27}L${x} ${y + r}l-${r * 0.27}-${r * 0.73}-${r * 0.73}-${r * 0.27} ${r * 0.73}-${r * 0.27}Z`
+  const id = useId()
+  const clip = `${id}-drop`
+  const chair = `${id}-chair`
+  const { navy, ring } = MARK
   return (
-    <svg viewBox="0 0 140 90" aria-hidden="true" className="logo__mark">
+    <svg viewBox="256 259 512 330" aria-hidden="true" className="logo__mark">
       <defs>
         <clipPath id={clip}>
-          <path d={drop} />
+          <path d={MARK.drop} />
         </clipPath>
+        <g id={chair} stroke={navy} strokeWidth="9" strokeLinejoin="round" strokeLinecap="round">
+          <path d={MARK.chairFill} fill="#fff" stroke="none" />
+          <path d={MARK.chairLines} fill="none" />
+          <path d="M340 554V582H356L366 554" fill="#fff" />
+        </g>
       </defs>
-      <path
-        d="M70 50C80 36 94 25 110 27C126 29 133 48 126 61C119 74 99 76 87 66C80 60 76 56 70 50C64 44 60 40 53 34C41 24 21 26 14 39C7 52 14 72 31 74C47 76 60 64 70 50Z"
-        fill="none"
-        stroke="#29a9dc"
-        strokeWidth="4"
-      />
-      <g fill="#fff" stroke="#1d3557" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
-        <rect x="24" y="35" width="30" height="18" rx="4" />
-        <rect x="25" y="52" width="29" height="11" rx="3" />
-        <rect x="15" y="44" width="12" height="20" rx="6" />
-        <path d="M20 64v6M50 63v7" fill="none" />
-        <rect x="86" y="35" width="30" height="18" rx="4" />
-        <rect x="86" y="52" width="29" height="11" rx="3" />
-        <rect x="113" y="44" width="12" height="20" rx="6" />
-        <path d="M120 64v6M90 63v7" fill="none" />
-      </g>
-      <path d={drop} fill="#3bbbe8" stroke="#1d3557" strokeWidth="3" strokeLinejoin="round" />
-      <path clipPath={`url(#${clip})`} d={band} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
-      <path d={band} fill="none" stroke="#29a9dc" strokeWidth="4" strokeLinecap="round" />
-      <path d="M61 27C56 36 54 45 55 52" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".85" />
-      <path fill="#fff" d={star(80, 64, 5)} />
-      <path fill="#fff" d={star(73, 73.5, 3.5)} />
-      <path fill="#29a9dc" d={star(92, 10, 6)} />
+      <path d={MARK.thread} fill="none" stroke={ring} strokeWidth="12" strokeLinecap="round" />
+      <use href={`#${chair}`} />
+      <use href={`#${chair}`} transform="matrix(-1 0 0 1 1023 0)" />
+      <path d={MARK.drop} fill="#14b2d8" />
+      <path clipPath={`url(#${clip})`} d="M380 640L472 508L558 400L640 300L700 300V640Z" fill="#229fc1" />
+      <path d="M489 346C470 372 433 420 431 466Q431 482 441 481Q451 480 451 468C452 430 470 390 491 350Z" fill="#fff" />
+      <path d={MARK.drop} fill="none" stroke={navy} strokeWidth="12" strokeLinejoin="round" />
+      <path clipPath={`url(#${clip})`} d={MARK.band} fill="none" stroke="#fff" strokeWidth="42" strokeLinecap="round" />
+      <path d={MARK.band} fill="none" stroke={ring} strokeWidth="14" strokeLinecap="round" />
+      {MARK.stars.map(([d, fill]) => (
+        <path key={d} d={d} fill={fill} />
+      ))}
     </svg>
   )
 }
