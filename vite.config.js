@@ -2,12 +2,12 @@ import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
-// У dev-режимі /api/lead — заглушка: заявка виводиться в консоль сервера.
-// На продакшні працює serverless-функція api/lead.js (Telegram).
+// У dev-режимі lead.php і /api/lead — заглушка: заявка виводиться в консоль сервера.
+// На продакшні працює public/lead.php (Namecheap) або api/lead.js (Vercel) → Telegram.
 const devLeadMock = {
   name: 'dev-lead-mock',
   configureServer(server) {
-    server.middlewares.use('/api/lead', (req, res) => {
+    const mock = (req, res) => {
       let body = ''
       req.on('data', (c) => (body += c))
       req.on('end', () => {
@@ -15,7 +15,9 @@ const devLeadMock = {
         res.setHeader('Content-Type', 'application/json')
         res.end('{"ok":true}')
       })
-    })
+    }
+    server.middlewares.use('/lead.php', mock)
+    server.middlewares.use('/api/lead', mock)
   },
 }
 

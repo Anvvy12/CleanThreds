@@ -30,3 +30,6 @@ dist-ssr
 
 # Claude local settings
 .claude/settings.local.json
+
+# Токен Telegram-бота для lead.php (лежить тільки на хостингу)
+telegram-config.php

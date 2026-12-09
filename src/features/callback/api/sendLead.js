@@ -1,6 +1,6 @@
-// Заявка «Замовити дзвінок»: POST на /api/lead (serverless-функція api/lead.js пересилає її в Telegram).
-// Інший endpoint можна задати у .env: VITE_LEAD_ENDPOINT=https://...
-const ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || '/api/lead'
+// Заявка «Замовити дзвінок»: POST на lead.php (public/lead.php на хостингу Namecheap пересилає її в Telegram).
+// Інший endpoint можна задати у .env: VITE_LEAD_ENDPOINT=/api/lead (Vercel) або https://...
+const ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT || 'lead.php'
 
 export async function sendLead({ name, phone, lang, source }) {
   const res = await fetch(ENDPOINT, {

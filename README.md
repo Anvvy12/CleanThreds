@@ -13,7 +13,7 @@ npm run build    # збірка в dist/
 npm run lint
 ```
 
-У dev-режимі заявки не надсилаються в Telegram: `/api/lead` — заглушка, заявка друкується в консолі сервера (`[lead] {...}`).
+У dev-режимі заявки не надсилаються в Telegram: `lead.php` і `/api/lead` — заглушки, заявка друкується в консолі сервера (`[lead] {...}`).
 
 ## Що редагувати
 
@@ -66,13 +66,36 @@ npm run deploy
 Збирає `dist/` і пушить його в гілку `gh-pages`. Сайт: https://anvvy12.github.io/CleanThreds/
 На GitHub Pages немає серверних функцій, тому `/api/lead` там не працює: для заявок задайте `VITE_LEAD_ENDPOINT` перед збіркою або розгорніть сайт на Vercel.
 
-## Публікація на Vercel (з заявками в Telegram)
+## Публікація на Namecheap (хостинг + домен, заявки в Telegram)
+
+Форма робить `POST lead.php` — це `public/lead.php`, після збірки він лежить у `dist/` разом із сайтом і `.htaccess`.
+
+1. **Бот.** У Telegram напишіть @BotFather → `/newbot` → отримайте токен. Напишіть боту будь-що (або додайте його в групу менеджерів),
+   відкрийте `https://api.telegram.org/bot<ТОКЕН>/getUpdates` і візьміть `chat.id`.
+2. **Токен на хостинг.** cPanel → File Manager → домашня папка (`/home/<користувач>/`, **на рівень вище** за `public_html`) →
+   створіть `telegram-config.php` за шаблоном `telegram-config.example.php` і впишіть токен і chat_id. У git цей файл не додається.
+3. **SSL.** cPanel → SSL/TLS Status → AutoSSL для домену (`.htaccess` перенаправляє на https).
+4. **Сайт.** Або вручну: `SITE_URL=https://вашдомен/ npm run build` і завантажте вміст `dist/` у `public_html`
+   (File Manager → Upload, або FTP). Або автоматично — див. нижче.
+
+**Автодеплой при пуші в `main`** (`.github/workflows/deploy-namecheap.yml`): GitHub → Settings → Secrets and variables → Actions:
+- Variables: `FTP_SERVER` (напр. `ftp.вашдомен.com`), `SITE_URL` (`https://вашдомен.com/`), за потреби `FTP_DIR` (типово `public_html/`) і `VITE_GA_ID`;
+- Secrets: `FTP_USERNAME`, `FTP_PASSWORD` (cPanel → FTP Accounts).
+
+Поки `FTP_SERVER` не задано, workflow пропускається.
+
+Перевірка: залиште тестову заявку на сайті — вона має прийти в Telegram. Якщо ні — cPanel → Errors / файл `error_log` у `public_html`.
+
+## Публікація на Vercel (альтернатива)
+
+На Vercel заявки обробляє `api/lead.js`: перед збіркою задайте `VITE_LEAD_ENDPOINT=/api/lead`.
+
 
 1. **Бот.** У Telegram напишіть @BotFather → `/newbot` → отримайте токен.
 2. **Чат менеджера.** Напишіть боту будь-яке повідомлення (або додайте його в групу менеджерів і напишіть там), потім відкрийте
    `https://api.telegram.org/bot<ТОКЕН>/getUpdates` і візьміть `chat.id` (для груп він від’ємний).
 3. **Vercel.** vercel.com → Add New → Project → Import `Anvvy12/CleanThreds`. Налаштування підхопляться самі (Vite, `npm run build`, `dist`).
-4. **Environment Variables:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (і за бажанням `VITE_GA_ID`) → Deploy.
+4. **Environment Variables:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `VITE_LEAD_ENDPOINT=/api/lead` (і за бажанням `VITE_GA_ID`) → Deploy.
 5. Кожен пуш у `main` автоматично оновлює сайт.
 
 Перевірка: залиште тестову заявку на сайті — вона має прийти в Telegram. Якщо ні — Vercel → Project → Logs (функція `/api/lead`).
