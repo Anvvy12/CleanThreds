@@ -1,6 +1,10 @@
 // Тексти сайту (EN). Структура однакова для всіх мов.
 const en = {
-  meta: { title: 'Carpet and furniture cleaning — Chysta Nytka' },
+  meta: {
+    title: 'Carpet and upholstery cleaning in Kyiv — Chysta Nytka',
+    description:
+      'Professional carpet and upholstered furniture cleaning in Kyiv and the region. Carpets from 50 UAH/m², on-site 24/7, hypoallergenic products. We call back in 60 seconds.',
+  },
   nav: [
     ['services', 'Services'],
     ['prices', 'Prices'],

@@ -76,3 +76,11 @@ npm run deploy
 5. Кожен пуш у `main` автоматично оновлює сайт.
 
 Перевірка: залиште тестову заявку на сайті — вона має прийти в Telegram. Якщо ні — Vercel → Project → Logs (функція `/api/lead`).
+
+## SEO
+
+- Мета-теги, Open Graph і структуровані дані (JSON-LD `LocalBusiness`) — в `index.html`.
+- Заголовок і опис для кожної мови — `meta` у `src/shared/i18n/locales/*.js`.
+- `robots.txt` і `sitemap.xml` генеруються під час збірки (`vite.config.js`, плагін `seo`).
+- Адреса сайту — змінна `SITE_URL` (за замовчуванням GitHub Pages). Коли буде власний домен, задайте `SITE_URL=https://домен/` у `.env` або в налаштуваннях хостингу.
+- Картинка для превʼю в соцмережах — `public/og-image.jpg` (1200×630).

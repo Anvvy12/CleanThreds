@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { LangContext, locales, readLang } from '@/shared/i18n'
 
-// Поточна мова: синхронізує <html lang>, <title> і localStorage
+// Поточна мова: синхронізує <html lang>, <title>, meta description і localStorage
 export default function LangProvider({ children }) {
   const [lang, setLang] = useState(readLang)
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = locales[lang].meta.title
+    const { title, description } = locales[lang].meta
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     try {
       localStorage.setItem('lang', lang)
     } catch {
