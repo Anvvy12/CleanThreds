@@ -91,7 +91,8 @@ svg { flex: none; }
 .hero__blob { position: absolute; z-index: -1; left: -12vw; top: -10%; width: 62vw; height: 120%; border-radius: 46% 54% 58% 42% / 50% 44% 56% 50%; background: linear-gradient(160deg, #f1fbf6 0%, #eef0ff 100%); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .hero h1 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-.hero__sub { font-size: 18px; color: var(--muted); max-width: 46ch; margin: 22px 0 26px; }
+.hero__lead { font: 600 clamp(18px, 1.6vw, 22px)/1.4 var(--head); color: var(--ink); max-width: 34ch; margin: 18px 0 0; }
+.hero__sub { font-size: 18px; color: var(--muted); max-width: 46ch; margin: 14px 0 26px; }
 .hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0 0 30px; }
 .hero__facts li { padding: 10px 16px; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px -10px rgba(47, 53, 71, .25); color: var(--muted); font-weight: 600; white-space: nowrap; }
 .hero__facts b { font-family: var(--head); color: var(--blue); font-size: 18px; }

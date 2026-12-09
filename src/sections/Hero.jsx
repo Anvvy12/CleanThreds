@@ -14,6 +14,7 @@ export default function Hero() {
             {h.title1} <br className="br-lg" />
             {h.title2} <span className="mark">{h.mark}</span>
           </h1>
+          <p className="hero__lead">{h.lead}</p>
           <p className="hero__sub">{h.sub}</p>
           <ul className="hero__facts">
             {h.facts.map(([b, t]) => (

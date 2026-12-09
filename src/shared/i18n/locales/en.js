@@ -11,9 +11,10 @@ const en = {
   menu: 'Menu',
   call: 'Request a call',
   hero: {
-    title1: 'Carpet and furniture',
-    title2: 'cleaning you can',
-    mark: 'see right away',
+    title1: 'Professional cleaning',
+    title2: 'of carpets and',
+    mark: 'upholstered furniture',
+    lead: 'We remove stains and odours and bring freshness back to your space.',
     sub: 'We come to your office or home with professional equipment and clean on site. Kyiv and region, 24/7.',
     facts: [
       ['from 50', 'UAH/m²'],
