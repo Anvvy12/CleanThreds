@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__row">
-        <Logo />
+        <Logo light />
         <span className="footer__text">
           © {YEAR} {company.name}. {c.footer}
         </span>
