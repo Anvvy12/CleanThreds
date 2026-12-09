@@ -7,7 +7,8 @@ export const company = {
   phoneHref: 'tel:+380971349451',
   viber: 'viber://chat?number=%2B380971349451',
   whatsapp: 'https://wa.me/380971349451',
-  telegram: 'https://t.me/chystanytka', // TODO
+  // Telegram: відкриває чат за номером телефону. Якщо в акаунта є @username — краще 'https://t.me/username'
+  telegram: 'https://t.me/+380971349451',
   minOrder: 50,
 }
 

@@ -77,6 +77,10 @@ npm run deploy
 
 Перевірка: залиште тестову заявку на сайті — вона має прийти в Telegram. Якщо ні — Vercel → Project → Logs (функція `/api/lead`).
 
+**Залишити сайт на GitHub Pages, а заявки — через Vercel:** після кроків 1–4 додайте на Vercel змінну
+`ALLOWED_ORIGIN=https://anvvy12.github.io`, а локально у `.env.local` — `VITE_LEAD_ENDPOINT=https://<проєкт>.vercel.app/api/lead`,
+потім `npm run deploy`.
+
 ## SEO
 
 - Мета-теги, Open Graph і структуровані дані (JSON-LD `LocalBusiness`) — в `index.html`.
