@@ -27,8 +27,8 @@ const en = {
     ],
     prices: 'See prices',
     alt: 'Cleaning a grey upholstered sofa with an extractor',
-    badge1: ['Hypoallergenic products', 'safe for kids and pets'],
-    badge2: ['Call back in 60 sec', 'manager online'],
+    badge1: ['Clean in one pass', 'see the difference right away'],
+    badge2: ['Deep extraction', 'we wash dirt out of the fabric'],
   },
   services: {
     title: 'What we',

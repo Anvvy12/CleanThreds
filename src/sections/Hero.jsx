@@ -1,5 +1,5 @@
 import { useLang } from '@/shared/i18n'
-import { CheckIcon } from '@/shared/ui/icons'
+import { CheckIcon, LineIcon } from '@/shared/ui/icons'
 import { CallButton } from '@/features/callback'
 
 const reducedMotion =
@@ -57,7 +57,9 @@ export default function Hero() {
             </div>
           </div>
           <div className="badge badge--bottom">
-            <span className="badge__dot" />
+            <span className="badge__icon badge__icon--blue">
+              <LineIcon name="drop" />
+            </span>
             <div>
               <b>{h.badge2[0]}</b>
               <small>{h.badge2[1]}</small>

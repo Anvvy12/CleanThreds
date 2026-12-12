@@ -62,7 +62,7 @@ svg { flex: none; }
 .btn__ring { display: inline-flex; animation: ring 2.4s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(58, 58, 232, .45); } 70% { box-shadow: 0 0 0 16px rgba(58, 58, 232, 0); } 100% { box-shadow: 0 0 0 0 rgba(58, 58, 232, 0); } }
 @keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-16deg); } 20%, 40% { transform: rotate(16deg); } }
-@media (prefers-reduced-motion: reduce) { .btn--pulse, .btn__ring, .badge__dot { animation: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .btn--pulse, .btn__ring { animation: none !important; } html { scroll-behavior: auto; } }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
 /* Шапка */
@@ -108,8 +108,7 @@ svg { flex: none; }
 .badge--bottom { bottom: 4%; right: 4%; }
 .badge__icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--mint-l); color: var(--green-d); }
 .badge__icon svg { width: 18px; height: 18px; stroke-width: 2.6; }
-.badge__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); animation: dot 2s infinite; }
-@keyframes dot { 0% { box-shadow: 0 0 0 0 rgba(34, 196, 131, .55); } 70% { box-shadow: 0 0 0 10px rgba(34, 196, 131, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 196, 131, 0); } }
+.badge__icon--blue { background: #eef0ff; color: var(--blue); }
 
 /* Хвилі */
 .wave { display: block; width: 100%; height: clamp(50px, 7vw, 110px); fill: var(--mint); margin-bottom: -1px; }
