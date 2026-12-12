@@ -2,6 +2,9 @@ import { useLang } from '@/shared/i18n'
 import { CheckIcon } from '@/shared/ui/icons'
 import { CallButton } from '@/features/callback'
 
+const reducedMotion =
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
 export default function Hero() {
   const { c } = useLang()
   const h = c.hero
@@ -32,7 +35,17 @@ export default function Hero() {
         </div>
         <div className="hero__media">
           <div className="hero__photo">
-            <img src="photos/hero.jpg" alt={h.alt} fetchPriority="high" />
+            {/* Відео без звуку, по колу. При «зменшити анімацію» в системі — лише кадр-постер */}
+            <video
+              src="video/hero.mp4"
+              poster="video/hero-poster.jpg"
+              autoPlay={!reducedMotion}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={h.alt}
+            />
           </div>
           <div className="badge badge--top">
             <span className="badge__icon">

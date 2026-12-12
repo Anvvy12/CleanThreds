@@ -26,7 +26,7 @@ const en = {
       ['60 sec', 'to call back'],
     ],
     prices: 'See prices',
-    alt: 'Cleaner cleaning an upholstered ottoman with an extractor',
+    alt: 'Cleaning a grey upholstered sofa with an extractor',
     badge1: ['Hypoallergenic products', 'safe for kids and pets'],
     badge2: ['Call back in 60 sec', 'manager online'],
   },
