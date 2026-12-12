@@ -119,7 +119,7 @@ const en = {
     compare: 'Compare before and after',
     demo: 'demo',
     items: [
-      { title: 'Sofa', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
+      { title: 'Leather sofa', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
       { title: 'Office carpet', photo: 'photos/office.jpg' },
     ],
   },

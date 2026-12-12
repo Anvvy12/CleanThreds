@@ -121,7 +121,7 @@ const uk = {
     demo: 'демонстрація',
     // before/after — реальні фото до і після; photo — одне фото з імітацією бруду (демо)
     items: [
-      { title: 'Мʼякий диван', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
+      { title: 'Шкіряний диван', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
       { title: 'Офісний ковролін', photo: 'photos/office.jpg' },
     ],
   },
