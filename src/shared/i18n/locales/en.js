@@ -27,7 +27,7 @@ const en = {
     ],
     prices: 'See prices',
     alt: 'Cleaning a grey upholstered sofa with an extractor',
-    badge1: ['We bring back the colour', 'the fabric gets lighter before your eyes'],
+    badge1: ['No streaks or stains', 'even colour across the fabric'],
     badge2: ['Deep extraction', 'we wash dirt out of the fabric'],
   },
   services: {
