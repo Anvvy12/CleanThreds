@@ -15,7 +15,6 @@ export default function Results() {
             <BeforeAfter key={it.title} item={it} />
           ))}
         </div>
-        <p className="demo-note">{r.demo}</p>
       </div>
     </section>
   )

@@ -117,9 +117,9 @@ const en = {
     before: 'Before',
     after: 'After',
     compare: 'Compare before and after',
-    demo: 'Demo. Real photos of our work will go here.',
+    demo: 'demo',
     items: [
-      { title: 'Sofa', photo: 'photos/sofa.jpg' },
+      { title: 'Sofa', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
       { title: 'Office carpet', photo: 'photos/office.jpg' },
     ],
   },

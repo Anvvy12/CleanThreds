@@ -117,9 +117,10 @@ const uk = {
     before: 'До',
     after: 'Після',
     compare: 'Порівняти до і після',
-    demo: 'Демонстрація. Тут будуть реальні фото наших робіт.',
+    demo: 'демонстрація',
+    // before/after — реальні фото до і після; photo — одне фото з імітацією бруду (демо)
     items: [
-      { title: 'Мʼякий диван', photo: 'photos/sofa.jpg' },
+      { title: 'Мʼякий диван', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
       { title: 'Офісний ковролін', photo: 'photos/office.jpg' },
     ],
   },
