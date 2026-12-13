@@ -40,7 +40,7 @@ npm run lint
 
 ## Google Analytics 4
 
-Вкажіть `VITE_GA_ID=G-XXXXXXX` у `.env` (див. `.env.example`). Події:
+ID основного сайту — в `src/shared/config/company.js` (`analytics`), працює лише на chista-nytka.com. Щоб увімкнути на іншій адресі, вкажіть `VITE_GA_ID` у `.env`. Події:
 
 | Подія | Коли |
 |---|---|

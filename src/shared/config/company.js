@@ -13,6 +13,12 @@ export const company = {
   minOrder: 50,
 }
 
+// Google Analytics 4 (ID публічний). Рахуємо лише основний сайт — без демо, GitHub Pages і localhost
+export const analytics = {
+  gaId: 'G-FW207RZ44N',
+  hosts: ['chista-nytka.com', 'www.chista-nytka.com'],
+}
+
 // Прайс. Ковролін — ціна за м² залежить від площі; меблі — поштучно.
 // Назви рядків — у shared/i18n/locales (prices), тут лише числа.
 export const prices = {

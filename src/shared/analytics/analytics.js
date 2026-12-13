@@ -1,7 +1,12 @@
-// Google Analytics 4. ID задається у .env: VITE_GA_ID=G-XXXXXXX
-const GA_ID = import.meta.env.VITE_GA_ID
+import { analytics } from '../config/company'
+
+// Google Analytics 4. ID основного сайту — у config/company.js.
+// VITE_GA_ID у .env вмикає аналітику на будь-якій адресі (напр. для перевірки).
+const getGaId = () =>
+  import.meta.env.VITE_GA_ID || (analytics.hosts.includes(window.location.hostname) ? analytics.gaId : '')
 
 export function initAnalytics() {
+  const GA_ID = getGaId()
   if (!GA_ID || window.gtag) return
   const s = document.createElement('script')
   s.async = true
