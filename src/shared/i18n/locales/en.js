@@ -165,7 +165,21 @@ const en = {
   area: {
     title: 'We work in Kyiv',
     mark: 'and the region',
-    sub: 'We bring the equipment and products and clean on site: in an office, a venue or at home.',
+    sub: 'We bring the equipment and products and clean on site: in an office, a venue or at home. In the region we travel up to 50 km from central Kyiv.',
+    all: 'All districts and towns',
+    check: {
+      label: 'Do we come to you?',
+      placeholder: 'Your town or district',
+      example: 'For example:',
+      examples: ['Brovary', 'Sofiivska Borshchahivka', 'Pecherskyi'],
+      choose: 'Choose from the list:',
+      kyiv: 'Kyiv',
+      yes: '{place}: yes, we will come',
+      city: 'In Kyiv we work in every district.',
+      region: 'About {km} km from central Kyiv. Call-out terms are agreed by phone.',
+      none: 'This place is not on our list',
+      noneText: 'Call us and we will tell you whether we can come.',
+    },
     groups: [
       {
         title: 'Cleaning in Kyiv',
