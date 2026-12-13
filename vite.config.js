@@ -22,8 +22,8 @@ const devLeadMock = {
 }
 
 // SEO: адреса сайту для canonical, Open Graph, JSON-LD, robots.txt і sitemap.xml.
-// Задайте SITE_URL (у .env або в налаштуваннях хостингу), коли буде власний домен.
-const DEFAULT_SITE_URL = 'https://anvvy12.github.io/CleanThreds/'
+// Для іншої адреси (напр. демо) задайте SITE_URL перед збіркою.
+const DEFAULT_SITE_URL = 'https://chista-nytka.com/'
 
 function seo(siteUrl) {
   const url = siteUrl.endsWith('/') ? siteUrl : siteUrl + '/'
