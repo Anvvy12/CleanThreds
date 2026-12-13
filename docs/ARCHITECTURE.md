@@ -27,7 +27,7 @@ src/
 │       ├── index.js          публічний API фічі (імпортувати тільки звідси)
 │       ├── CallbackProvider.jsx  стан модалки, подія callback_open
 │       ├── callback-context.js   useOpenCallback()
-│       ├── ui/               CallButton, CallFab, CallbackModal, LeadForm
+│       ├── ui/               CallButton, CallbackModal, LeadForm
 │       ├── api/sendLead.js   POST /api/lead
 │       └── lib/phone.js      нормалізація українського номера
 ├── shared/                   нічого не знає про секції та фічі

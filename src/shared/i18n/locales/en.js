@@ -19,6 +19,7 @@ const en = {
   ],
   menu: 'Menu',
   call: 'Request a call',
+  callNow: 'Call',
   hero: {
     title1: 'Professional cleaning',
     title2: 'of carpets and',

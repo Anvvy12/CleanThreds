@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { initAnalytics, observeSections } from '@/shared/analytics/analytics'
-import { CallbackProvider, CallFab } from '@/features/callback'
+import { CallbackProvider } from '@/features/callback'
+import CallFab from '@/shared/ui/CallFab'
 import { Header, Hero, Services, Prices, Results, Clients, Chemicals, Area, Faq, Contacts, Footer } from '@/sections'
 import LangProvider from './providers/LangProvider'
 
