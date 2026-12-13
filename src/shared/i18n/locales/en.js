@@ -146,7 +146,7 @@ const en = {
     casesTitle: 'Completed projects',
     cases: [
       { n: '420 m²', title: 'IT company office', text: 'Carpet in open space and meeting rooms', time: 'in 1 night' },
-      { n: '40 chairs', title: 'Business centre', text: 'Office chairs and lobby lounge areas', time: 'in 2 days' },
+      { n: '40 chairs', title: 'Business centre', text: 'Office chairs and lobby lounge areas', time: 'in 1 day' },
       { n: '24 sofas', title: 'Restaurant', text: 'Upholstery in the hall and on the terrace', time: 'in 1 day' },
     ],
   },
@@ -170,12 +170,12 @@ const en = {
       {
         title: 'Cleaning in Kyiv',
         text: 'We clean carpets, sofas, armchairs and chairs in every district of the city.',
-        places: ['Holosiivskyi', 'Darnytskyi', 'Desnianskyi', 'Dniprovskyi', 'Obolonskyi', 'Pecherskyi', 'Podilskyi', 'Sviatoshynskyi', 'Solomianskyi', 'Shevchenkivskyi'],
+        places: ['Holosiivskyi', 'Darnytskyi', 'Desnianskyi', 'Dniprovskyi', 'Obolonskyi', 'Pecherskyi', 'Podilskyi', 'Sviatoshynskyi', 'Solomianskyi', 'Shevchenkivskyi', 'Feofaniia'],
       },
       {
         title: 'Cleaning in Kyiv region',
-        text: 'We travel to these and other towns in the region. Call-out terms are agreed by phone.',
-        places: ['Brovary', 'Boryspil', 'Irpin', 'Bucha', 'Vyshneve', 'Boiarka', 'Vyshhorod', 'Obukhiv', 'Vasylkiv', 'Fastiv', 'Bila Tserkva'],
+        text: 'We travel to these and other towns and villages within 50 km of central Kyiv. Call-out terms are agreed by phone.',
+        places: ['Brovary', 'Boryspil', 'Irpin', 'Bucha', 'Hostomel', 'Vorzel', 'Vyshhorod', 'Novi Petrivtsi', 'Kotsiubynske', 'Bilohorodka', 'Sofiivska Borshchahivka', 'Petropavlivska Borshchahivka', 'Vyshneve', 'Kriukivshchyna', 'Boiarka', 'Hatne', 'Chabany', 'Khotiv', 'Kozyn', 'Hlevakha', 'Vasylkiv', 'Shchaslyve', 'Velyka Dymerka'],
       },
     ],
   },
@@ -191,7 +191,7 @@ const en = {
         'How much does sofa cleaning cost?',
         `A fabric sofa is from ${sofa} UAH per seat, leather or faux leather from ${leatherSofa} UAH per seat. Office chairs, chairs and poufs are from ${chair} UAH, leather armchairs from ${leatherChair} UAH per item.`,
       ],
-      ['Do you travel outside Kyiv?', 'Yes, we work in Kyiv and Kyiv region. Tell us the address on the call and the manager will agree the time and call-out terms.'],
+      ['Do you travel outside Kyiv?', 'Yes, we travel to towns and villages of Kyiv region within 50 km of central Kyiv. Tell us the address on the call and the manager will agree the time and call-out terms.'],
       ['Can I book cleaning at night or at the weekend?', 'Yes. Call-outs are 24/7, so an office or restaurant can be cleaned outside working hours. We take calls daily from 8:00 to 21:00.'],
       ['Are the products safe for kids and pets?', 'Yes, we use hypoallergenic, pH-neutral, chlorine-free products. We show the ingredients before we start.'],
       ['Do you clean mattresses?', 'No. We clean carpets, upholstered furniture, leather and faux leather furniture.'],
