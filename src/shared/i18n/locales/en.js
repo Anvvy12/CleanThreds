@@ -236,6 +236,7 @@ const en = {
     close: 'Close',
   },
   footer: 'Cleaning company: carpet, upholstery and leather furniture. Kyiv and region.',
+  privacy: 'Privacy policy (in Ukrainian)',
 }
 
 export default en

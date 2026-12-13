@@ -14,6 +14,9 @@ export default function Footer() {
         <Logo light />
         <span className="footer__text">
           © {YEAR} {company.name}. {c.footer}
+          <a className="footer__privacy" href="privacy.html">
+            {c.privacy}
+          </a>
         </span>
         <div className="footer__contacts">
           <PhoneLink className="footer__phone" place="footer" />
