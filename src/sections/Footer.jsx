@@ -1,6 +1,7 @@
 import { company } from '@/shared/config/company'
 import { useLang } from '@/shared/i18n'
 import { Logo } from '@/shared/ui/icons'
+import EmailLink from '@/shared/ui/EmailLink'
 import PhoneLink from '@/shared/ui/PhoneLink'
 
 const YEAR = new Date().getFullYear()
@@ -14,7 +15,10 @@ export default function Footer() {
         <span className="footer__text">
           © {YEAR} {company.name}. {c.footer}
         </span>
-        <PhoneLink className="footer__phone" place="footer" />
+        <div className="footer__contacts">
+          <PhoneLink className="footer__phone" place="footer" />
+          <EmailLink className="footer__email" place="footer" />
+        </div>
       </div>
     </footer>
   )
