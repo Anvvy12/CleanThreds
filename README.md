@@ -109,6 +109,9 @@ npm run deploy
 
 - Мета-теги, Open Graph і структуровані дані (JSON-LD `LocalBusiness`) — в `index.html`.
 - Заголовок і опис для кожної мови — `meta` у `src/shared/i18n/locales/*.js`.
+- Після збірки `scripts/prerender.mjs` вписує готовий український текст сторінки в `dist/index.html`, щоб пошуковики бачили його без JavaScript.
+- Райони, міста області та питання-відповіді — `area` і `faq` у `locales/*.js`; міста продубльовано в `areaServed` у `index.html`.
+- `public/google562bb08bd40d9128.html` — підтвердження Google Search Console, не видаляти.
 - `robots.txt` і `sitemap.xml` генеруються під час збірки (`vite.config.js`, плагін `seo`).
-- Адреса сайту — змінна `SITE_URL` (за замовчуванням GitHub Pages). Коли буде власний домен, задайте `SITE_URL=https://домен/` у `.env` або в налаштуваннях хостингу.
+- Адреса сайту — змінна `SITE_URL` (за замовчуванням `https://chista-nytka.com/`).
 - Картинка для превʼю в соцмережах — `public/og-image.jpg` (1200×630).

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { initAnalytics, observeSections } from '@/shared/analytics/analytics'
 import { CallbackProvider, CallFab } from '@/features/callback'
-import { Header, Hero, Services, Prices, Results, Clients, Chemicals, Contacts, Footer } from '@/sections'
+import { Header, Hero, Services, Prices, Results, Clients, Chemicals, Area, Faq, Contacts, Footer } from '@/sections'
 import LangProvider from './providers/LangProvider'
 
 // Збирає сторінку: провайдери → секції. Логіки секцій тут немає.
@@ -22,6 +22,8 @@ export default function App() {
           <Results />
           <Clients />
           <Chemicals />
+          <Area />
+          <Faq />
           <Contacts />
         </main>
         <Footer />

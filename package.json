@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "deploy": "npm run build && node -e \"require('fs').writeFileSync('dist/.nojekyll','')\" && cd dist && git init -q -b gh-pages && git add -A && git commit -q -m Deploy && git push -f https://github.com/Anvvy12/CleanThreds.git gh-pages && cd .. && node -e \"require('fs').rmSync('dist/.git',{recursive:true,force:true})\""

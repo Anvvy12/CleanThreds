@@ -1,3 +1,8 @@
+import { company, prices } from '@/shared/config/company'
+
+const [c100, c300, c1000, cMax] = prices.carpet
+const [chair, sofa, leatherChair, leatherSofa] = prices.furniture
+
 // Тексти сайту (EN). Структура однакова для всіх мов.
 const en = {
   meta: {
@@ -154,6 +159,41 @@ const en = {
       ['Hypoallergenic products', 'pH-neutral, chlorine-free. Safe for kids and pets.'],
       ['Enzyme stain removers', 'Coffee, wine, pet marks — without harming fibres.'],
       ['Odour neutralisers', 'Remove the cause of the odour instead of masking it.'],
+    ],
+  },
+  area: {
+    title: 'We work in Kyiv',
+    mark: 'and the region',
+    sub: 'We bring the equipment and products and clean on site: in an office, a venue or at home.',
+    groups: [
+      {
+        title: 'Cleaning in Kyiv',
+        text: 'We clean carpets, sofas, armchairs and chairs in every district of the city.',
+        places: ['Holosiivskyi', 'Darnytskyi', 'Desnianskyi', 'Dniprovskyi', 'Obolonskyi', 'Pecherskyi', 'Podilskyi', 'Sviatoshynskyi', 'Solomianskyi', 'Shevchenkivskyi'],
+      },
+      {
+        title: 'Cleaning in Kyiv region',
+        text: 'We travel to these and other towns in the region. Call-out terms are agreed by phone.',
+        places: ['Brovary', 'Boryspil', 'Irpin', 'Bucha', 'Vyshneve', 'Boiarka', 'Vyshhorod', 'Obukhiv', 'Vasylkiv', 'Fastiv', 'Bila Tserkva'],
+      },
+    ],
+  },
+  faq: {
+    title: 'Questions and',
+    mark: 'answers',
+    items: [
+      [
+        'How much does carpet cleaning cost in Kyiv?',
+        `From ${cMax} to ${c100} UAH per m², depending on the area: 50–100 m² — ${c100} UAH, 100–300 m² — ${c300} UAH, 300–1000 m² — ${c1000} UAH, over 1000 m² — ${cMax} UAH. Minimum order — ${company.minOrder} m².`,
+      ],
+      [
+        'How much does sofa cleaning cost?',
+        `A fabric sofa is from ${sofa} UAH per seat, leather or faux leather from ${leatherSofa} UAH per seat. Office chairs, chairs and poufs are from ${chair} UAH, leather armchairs from ${leatherChair} UAH per item.`,
+      ],
+      ['Do you travel outside Kyiv?', 'Yes, we work in Kyiv and Kyiv region. Tell us the address on the call and the manager will agree the time and call-out terms.'],
+      ['Can I book cleaning at night or at the weekend?', 'Yes. Call-outs are 24/7, so an office or restaurant can be cleaned outside working hours. We take calls daily from 8:00 to 21:00.'],
+      ['Are the products safe for kids and pets?', 'Yes, we use hypoallergenic, pH-neutral, chlorine-free products. We show the ingredients before we start.'],
+      ['Do you clean mattresses?', 'No. We clean carpets, upholstered furniture, leather and faux leather furniture.'],
     ],
   },
   contacts: {
