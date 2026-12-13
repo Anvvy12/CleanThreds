@@ -5,7 +5,7 @@ export const company = {
   name: 'Чиста нитка',
   phone: '+380 97 134 94 51',
   phoneHref: 'tel:+380971349451',
-  email: 'info@chista-nytka.com',
+  email: 'support@chista-nytka.com',
   viber: 'viber://chat?number=%2B380971349451',
   whatsapp: 'https://wa.me/380971349451',
   // Telegram: відкриває чат за номером телефону. Якщо в акаунта є @username — краще 'https://t.me/username'
