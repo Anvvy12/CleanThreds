@@ -5,18 +5,12 @@ export default function BeforeAfter({ item }) {
   const { c } = useLang()
   const r = c.results
   const [pos, setPos] = useState(50)
-  // Демо: одне фото, «до» імітується фільтром і плямами
-  const demo = !item.before
   return (
     <figure className="ba">
       <div className="ba__frame">
-        <img src={item.after || item.photo} alt={`${item.title} — ${r.after}`} loading="lazy" />
-        <div
-          className={`ba__before ${demo ? 'ba__before--demo' : ''}`}
-          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-        >
-          <img src={item.before || item.photo} alt={`${item.title} — ${r.before}`} loading="lazy" />
-          {demo && <span className="ba__dirt" />}
+        <img src={item.after} alt={`${item.title} — ${r.after}`} loading="lazy" />
+        <div className="ba__before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+          <img src={item.before} alt={`${item.title} — ${r.before}`} loading="lazy" />
         </div>
         <span className="ba__tag ba__tag--l">{r.before}</span>
         <span className="ba__tag ba__tag--r">{r.after}</span>
@@ -39,7 +33,7 @@ export default function BeforeAfter({ item }) {
       </div>
       <figcaption>
         {item.title}
-        {demo && <small className="ba__demo"> ({r.demo})</small>}
+        {item.stock && <small className="ba__stock"> ({r.stock})</small>}
       </figcaption>
     </figure>
   )

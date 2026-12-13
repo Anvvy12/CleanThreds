@@ -118,11 +118,11 @@ const uk = {
     before: 'До',
     after: 'Після',
     compare: 'Порівняти до і після',
-    demo: 'демонстрація',
-    // before/after — реальні фото до і після; photo — одне фото з імітацією бруду (демо)
+    stock: 'ілюстрація',
+    // stock: true — стокові фото, не наші роботи: показуємо підпис «ілюстрація»
     items: [
       { title: 'Шкіряний диван', before: 'photos/sofa-leather-before.jpg', after: 'photos/sofa-leather-after.jpg' },
-      { title: 'Офісний ковролін', photo: 'photos/office.jpg' },
+      { title: 'Ковролін', before: 'photos/carpet-before.jpg', after: 'photos/carpet-after.jpg', stock: true },
     ],
   },
   clients: {
